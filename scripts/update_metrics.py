@@ -155,11 +155,14 @@ def fetch_stats():
         hist = ((r.get("defaultBranchRef") or {}).get("target") or {}).get("history") or {}
         nodes = hist.get("nodes") or []
         row = [0] * len(months_window)
+        latest_dt = None
         for commit in nodes:
             author_name = ((commit.get("author") or {}).get("name") or "").lower()
             if "bot" in author_name:
                 continue
             dt = datetime.fromisoformat(commit["committedDate"].replace("Z", "+00:00")).astimezone(TZ_VN)
+            if latest_dt is None or dt > latest_dt:
+                latest_dt = dt
             hours24[dt.hour] += 1
             commit_weekdays[dt.weekday()] += 1
             if (now_vn - dt).days <= 365:
@@ -167,8 +170,8 @@ def fetch_stats():
             col = month_to_col.get((dt.year, dt.month))
             if col is not None:
                 row[col] += 1
-        if sum(row) > 0:
-            repo_rows.append((short_repo_label(r["name"]), row))
+        if sum(row) > 0 and latest_dt is not None:
+            repo_rows.append((latest_dt, short_repo_label(r["name"]), row))
 
     # Fall back to real public repo commit history if GitHub contribution calendar is hidden (private activity)
     using_commit_fallback = (sum(weekday_totals) == 0)
@@ -177,8 +180,9 @@ def fetch_stats():
     if contributions == 0 and public_commits_1y > 0:
         contributions = public_commits_1y
 
-    # Keep top 3 most recently pushed active repos
-    proj_matrix = repo_rows[:3]
+    # Deterministically sort by latest real commit timestamp descending (newest active project on top)
+    repo_rows.sort(key=lambda item: item[0], reverse=True)
+    proj_matrix = [(label, row) for _, label, row in repo_rows[:3]]
     if not proj_matrix:
         proj_matrix = [(short_repo_label(r["name"]), [0] * len(months_window)) for r in repos[:3] if r["name"].lower() != USERNAME.lower()]
 
