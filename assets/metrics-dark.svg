@@ -87,7 +87,7 @@
     </g>
 
     <g>
-      <text x="232" y="0" class="num">87</text>
+      <text x="232" y="0" class="num">83</text>
       <g transform="translate(288, -24)">
         <path class="area-b2" d="M 0 21 C 12 20, 20 8, 32 13 C 44 18, 50 5, 62 2 L 62 24 L 0 24 Z" fill="url(#area-d)"/>
         <use href="#sp-d2" class="sp-base"/>
