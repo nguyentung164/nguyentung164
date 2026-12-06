@@ -1,7 +1,7 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/hero-dark.svg" />
   <source media="(prefers-color-scheme: light)" srcset="./assets/hero-light.svg" />
-  <img alt="Tùng (@nguyentung164)" src="./assets/hero-dark.svg" width="100%" />
+  <img alt="Tùng (@nguyentung164) — Project Activity" src="./assets/hero-dark.svg" width="100%" />
 </picture>
 
 <picture>
@@ -10,12 +10,10 @@
   <img alt="" src="./assets/divider-dark.svg" width="100%" />
 </picture>
 
-<br />
-
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/focus-dark.svg" />
-  <source media="(prefers-color-scheme: light)" srcset="./assets/focus-light.svg" />
-  <img alt="Focus — Native Desktop, Dev Workflow, AI Localization" src="./assets/focus-dark.svg" width="100%" />
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/charts-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="./assets/charts-light.svg" />
+  <img alt="Weekday Rhythm & 24h Coding Hours (UTC+7)" src="./assets/charts-dark.svg" width="100%" />
 </picture>
 
 <picture>

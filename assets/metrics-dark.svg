@@ -31,13 +31,13 @@
   </defs>
 
   <style>
-    .eyebrow { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 9.5px; font-weight: 600; letter-spacing: 0.16em; fill: #71717A; }
-    .num { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; font-size: 36px; font-weight: 800; letter-spacing: -1.2px; fill: url(#kpi-d); }
-    .lbl { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 9.8px; font-weight: 600; letter-spacing: 0.12em; fill: #71717A; }
-    .sub { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; font-size: 11px; fill: #A1A1AA; }
-    .lang { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; font-size: 12px; font-weight: 600; fill: #F4F4F5; }
-    .pct { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 11.2px; font-weight: 400; fill: #A1A1AA; }
-    .tick { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 8.5px; fill: #71717A; }
+    .eyebrow { font-family: ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size: 9.5px; font-weight: 600; letter-spacing: 0.16em; fill: #71717A; }
+    .num { font-family: -apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif; font-size: 36px; font-weight: 800; letter-spacing: -1.2px; fill: url(#kpi-d); }
+    .lbl { font-family: ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size: 9.8px; font-weight: 600; letter-spacing: 0.12em; fill: #71717A; }
+    .sub { font-family: -apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif; font-size: 11px; fill: #A1A1AA; }
+    .lang { font-family: -apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif; font-size: 12px; font-weight: 600; fill: #F4F4F5; }
+    .pct { font-family: ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size: 11.2px; font-weight: 400; fill: #A1A1AA; }
+    .tick { font-family: ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size: 8.5px; fill: #71717A; }
 
     .sp-base { fill: none; stroke: #52525B; stroke-width: 1.45; stroke-linecap: round; stroke-linejoin: round; opacity: 0.55; }
     .sp-pulse { fill: none; stroke: #FAFAFA; stroke-width: 2.1; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 28 120; stroke-dashoffset: 28; opacity: 0; }
@@ -87,7 +87,7 @@
     </g>
 
     <g>
-      <text x="232" y="0" class="num">83</text>
+      <text x="232" y="0" class="num">86</text>
       <g transform="translate(288, -24)">
         <path class="area-b2" d="M 0 21 C 12 20, 20 8, 32 13 C 44 18, 50 5, 62 2 L 62 24 L 0 24 Z" fill="url(#area-d)"/>
         <use href="#sp-d2" class="sp-base"/>

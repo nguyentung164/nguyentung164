@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="144" viewBox="0 0 900 144" fill="none">
+  <!-- Left: Weekday Rhythm Lollipop -->
+  <text x="8" y="14" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="9" letter-spacing="0.16em" fill="#71717A">WEEKDAY RHYTHM · NHỊP CODE TRONG TUẦN</text>
+  <text x="582" y="14" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="9" fill="#FAFAFA">WEEKDAYS 81% <tspan fill="#71717A">· WEEKEND 19%</tspan></text>
+  <line x1="8" y1="120" x2="582" y2="120" stroke="#FFFFFF" stroke-opacity="0.16" stroke-width="0.75"/>
+  <line x1="8" y1="88.7" x2="582" y2="88.7" stroke="#A1A1AA" stroke-opacity="0.32" stroke-width="0.7" stroke-dasharray="3 3"/>
+  <text x="295" y="83.7" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="8" fill="#71717A">AVG 12.3 / DAY</text>
+  <line x1="28.0" y1="120" x2="28.0" y2="86.9" stroke="#A1A1AA" stroke-width="1.05"/>
+  <circle cx="28.0" cy="86.9" r="2.1" fill="#A1A1AA"/>
+  <text x="28.0" y="79.9" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="8.5" fill="#71717A">13</text>
+  <text x="28.0" y="134" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="8.5" fill="#71717A">MON</text>
+  <line x1="117.0" y1="120" x2="117.0" y2="36.0" stroke="#FAFAFA" stroke-width="1.45"/>
+  <circle cx="117.0" cy="36.0" r="2.8" fill="#FAFAFA"/>
+  <text x="117.0" y="29.0" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="8.5" fill="#FAFAFA">33</text>
+  <text x="117.0" y="134" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="8.5" fill="#FAFAFA">TUE</text>
+  <line x1="206.0" y1="120" x2="206.0" y2="92.0" stroke="#A1A1AA" stroke-width="1.05"/>
+  <circle cx="206.0" cy="92.0" r="2.1" fill="#A1A1AA"/>
+  <text x="206.0" y="85.0" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="8.5" fill="#71717A">11</text>
+  <text x="206.0" y="134" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="8.5" fill="#71717A">WED</text>
+  <line x1="295.0" y1="120" x2="295.0" y2="112.4" stroke="#52525B" stroke-width="1.05"/>
+  <circle cx="295.0" cy="112.4" r="2.1" fill="#52525B"/>
+  <text x="295.0" y="105.4" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="8.5" fill="#71717A">3</text>
+  <text x="295.0" y="134" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="8.5" fill="#71717A">THU</text>
+  <line x1="384.0" y1="120" x2="384.0" y2="94.5" stroke="#A1A1AA" stroke-width="1.05"/>
+  <circle cx="384.0" cy="94.5" r="2.1" fill="#A1A1AA"/>
+  <text x="384.0" y="87.5" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="8.5" fill="#71717A">10</text>
+  <text x="384.0" y="134" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="8.5" fill="#71717A">FRI</text>
+  <line x1="473.0" y1="120" x2="473.0" y2="109.8" stroke="#52525B" stroke-width="1.05"/>
+  <circle cx="473.0" cy="109.8" r="2.1" fill="#52525B"/>
+  <text x="473.0" y="102.8" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="8.5" fill="#71717A">4</text>
+  <text x="473.0" y="134" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="8.5" fill="#71717A">SAT</text>
+  <line x1="562.0" y1="120" x2="562.0" y2="89.5" stroke="#A1A1AA" stroke-width="1.05"/>
+  <circle cx="562.0" cy="89.5" r="2.1" fill="#A1A1AA"/>
+  <text x="562.0" y="82.5" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="8.5" fill="#71717A">12</text>
+  <text x="562.0" y="134" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="8.5" fill="#71717A">SUN</text>
+  <!-- Right: Coding Hours 24h UTC+7 -->
+  <text x="626" y="14" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="9" letter-spacing="0.16em" fill="#71717A">CODING HOURS · UTC+7</text>
+  <text x="892" y="14" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="9" fill="#FAFAFA">PEAK 01:00</text>
+  <line x1="628" y1="77.0" x2="890" y2="77.0" stroke="#FFFFFF" stroke-opacity="0.06" stroke-width="0.6" stroke-dasharray="2 3"/>
+  <line x1="628" y1="120" x2="890" y2="120" stroke="#FFFFFF" stroke-opacity="0.16" stroke-width="0.75"/>
+  <line x1="628.0" y1="120" x2="628.0" y2="98.5" stroke="#A1A1AA" stroke-width="1.15" stroke-linecap="round"/>
+  <line x1="639.4" y1="120" x2="639.4" y2="34.0" stroke="#FAFAFA" stroke-width="1.5" stroke-linecap="round"/>
+  <circle cx="639.4" cy="34.0" r="2.2" fill="#FAFAFA"/>
+  <text x="645.4" y="37.0" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="8.2" fill="#FAFAFA">01:00 · 20</text>
+  <line x1="650.8" y1="120" x2="650.8" y2="102.8" stroke="#71717A" stroke-width="1.15" stroke-linecap="round"/>
+  <line x1="662.2" y1="120" x2="662.2" y2="111.4" stroke="#71717A" stroke-width="1.15" stroke-linecap="round"/>
+  <line x1="673.6" y1="120" x2="673.6" y2="111.4" stroke="#71717A" stroke-width="1.15" stroke-linecap="round"/>
+  <line x1="685.0" y1="120" x2="685.0" y2="118.5" stroke="#3F3F46" stroke-width="0.75" stroke-linecap="round"/>
+  <line x1="696.3" y1="120" x2="696.3" y2="118.5" stroke="#3F3F46" stroke-width="0.75" stroke-linecap="round"/>
+  <line x1="707.7" y1="120" x2="707.7" y2="118.5" stroke="#3F3F46" stroke-width="0.75" stroke-linecap="round"/>
+  <line x1="719.1" y1="120" x2="719.1" y2="81.3" stroke="#A1A1AA" stroke-width="1.15" stroke-linecap="round"/>
+  <line x1="730.5" y1="120" x2="730.5" y2="59.8" stroke="#A1A1AA" stroke-width="1.15" stroke-linecap="round"/>
+  <line x1="741.9" y1="120" x2="741.9" y2="98.5" stroke="#A1A1AA" stroke-width="1.15" stroke-linecap="round"/>
+  <line x1="753.3" y1="120" x2="753.3" y2="81.3" stroke="#A1A1AA" stroke-width="1.15" stroke-linecap="round"/>
+  <line x1="764.7" y1="120" x2="764.7" y2="115.7" stroke="#71717A" stroke-width="1.15" stroke-linecap="round"/>
+  <line x1="776.1" y1="120" x2="776.1" y2="107.1" stroke="#71717A" stroke-width="1.15" stroke-linecap="round"/>
+  <line x1="787.5" y1="120" x2="787.5" y2="107.1" stroke="#71717A" stroke-width="1.15" stroke-linecap="round"/>
+  <line x1="798.9" y1="120" x2="798.9" y2="111.4" stroke="#71717A" stroke-width="1.15" stroke-linecap="round"/>
+  <line x1="810.3" y1="120" x2="810.3" y2="102.8" stroke="#71717A" stroke-width="1.15" stroke-linecap="round"/>
+  <line x1="821.7" y1="120" x2="821.7" y2="85.6" stroke="#A1A1AA" stroke-width="1.15" stroke-linecap="round"/>
+  <line x1="833.0" y1="120" x2="833.0" y2="77.0" stroke="#A1A1AA" stroke-width="1.15" stroke-linecap="round"/>
+  <line x1="844.4" y1="120" x2="844.4" y2="115.7" stroke="#71717A" stroke-width="1.15" stroke-linecap="round"/>
+  <line x1="855.8" y1="120" x2="855.8" y2="107.1" stroke="#71717A" stroke-width="1.15" stroke-linecap="round"/>
+  <line x1="867.2" y1="120" x2="867.2" y2="115.7" stroke="#71717A" stroke-width="1.15" stroke-linecap="round"/>
+  <line x1="878.6" y1="120" x2="878.6" y2="111.4" stroke="#71717A" stroke-width="1.15" stroke-linecap="round"/>
+  <line x1="890.0" y1="120" x2="890.0" y2="107.1" stroke="#71717A" stroke-width="1.15" stroke-linecap="round"/>
+  <text x="628.0" y="134" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="8" fill="#71717A">00h</text>
+  <text x="696.3" y="134" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="8" fill="#71717A">06h</text>
+  <text x="764.7" y="134" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="8" fill="#71717A">12h</text>
+  <text x="833.0" y="134" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="8" fill="#71717A">18h</text>
+  <text x="890.0" y="134" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="8" fill="#71717A">23h</text>
+</svg>

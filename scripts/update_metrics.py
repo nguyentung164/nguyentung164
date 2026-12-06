@@ -1,18 +1,33 @@
 import json
+import math
 import os
 import urllib.request
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
+from xml.sax.saxutils import escape
 
 USERNAME = os.environ.get("GITHUB_REPOSITORY_OWNER", "nguyentung164")
 TOKEN = os.environ.get("GITHUB_TOKEN", "")
+TZ_VN = timezone(timedelta(hours=7))
+
+MONO = "ui-monospace,SFMono-Regular,Menlo,Consolas,monospace"
+SANS = "-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif"
+
+REPO_DISPLAY_ALIASES = {
+    "multi-game-localization-tool": "localization",
+}
+
+MONTH_INITIALS = ["J", "F", "M", "A", "M", "J", "J", "A", "S", "O", "N", "D"]
+MONTH_ABBR = ["JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL", "AUG", "SEP", "OCT", "NOV", "DEC"]
+WEEKDAY_LABELS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]
 
 QUERY = """
 query($login: String!) {
   user(login: $login) {
     createdAt
-    repositories(first: 100, privacy: PUBLIC, isFork: false) {
+    repositories(first: 100, privacy: PUBLIC, isFork: false, orderBy: {field: PUSHED_AT, direction: DESC}) {
       nodes {
+        name
         releases { totalCount }
         languages(first: 10, orderBy: {field: SIZE, direction: DESC}) {
           edges {
@@ -20,14 +35,64 @@ query($login: String!) {
             node { name }
           }
         }
+        defaultBranchRef {
+          target {
+            ... on Commit {
+              history(first: 100) {
+                nodes {
+                  committedDate
+                  author { name }
+                }
+              }
+            }
+          }
+        }
       }
     }
     contributionsCollection {
-      contributionCalendar { totalContributions }
+      contributionCalendar {
+        totalContributions
+        weeks {
+          contributionDays {
+            date
+            weekday
+            contributionCount
+          }
+        }
+      }
     }
   }
 }
 """
+
+
+def short_repo_label(name: str) -> str:
+    low = name.lower()
+    if low in REPO_DISPLAY_ALIASES:
+        return REPO_DISPLAY_ALIASES[low]
+    if len(name) <= 13:
+        return name
+    return name[:12] + "…"
+
+
+def rolling_months(now_dt: datetime, count: int = 9):
+    y, m = now_dt.year, now_dt.month
+    months = []
+    for _ in range(count):
+        months.append((y, m))
+        m -= 1
+        if m == 0:
+            m = 12
+            y -= 1
+    months.reverse()
+    return months
+
+
+def format_month_range(months):
+    (y0, m0), (y1, m1) = months[0], months[-1]
+    if y0 == y1:
+        return f"{MONTH_ABBR[m0 - 1]}–{MONTH_ABBR[m1 - 1]} {y1}"
+    return f"{MONTH_ABBR[m0 - 1]} {str(y0)[2:]}–{MONTH_ABBR[m1 - 1]} {str(y1)[2:]}"
 
 
 def fetch_stats():
@@ -41,15 +106,18 @@ def fetch_stats():
             "User-Agent": "profile-metrics-updater",
         },
     )
-    with urllib.request.urlopen(req, timeout=20) as resp:
+    with urllib.request.urlopen(req, timeout=25) as resp:
         data = json.loads(resp.read().decode("utf-8"))["data"]["user"]
 
+    now_vn = datetime.now(TZ_VN)
     repos = data["repositories"]["nodes"]
     releases = sum(r["releases"]["totalCount"] for r in repos)
-    contributions = data["contributionsCollection"]["contributionCalendar"]["totalContributions"]
+    cal = data["contributionsCollection"]["contributionCalendar"]
+    contributions = cal["totalContributions"]
     since_year = int(data["createdAt"][:4])
-    years = max(1, datetime.now(timezone.utc).year - since_year)
+    years = max(1, now_vn.year - since_year)
 
+    # Language breakdown across all public non-fork repos
     lang_bytes = {}
     for r in repos:
         for edge in r["languages"]["edges"]:
@@ -60,10 +128,47 @@ def fetch_stats():
     ordered = sorted(lang_bytes.items(), key=lambda kv: kv[1], reverse=True)
     top3 = ordered[:3]
     other_bytes = sum(v for _, v in ordered[3:])
-
     segments = [(k, v / total_bytes * 100.0) for k, v in top3]
     if other_bytes > 0:
         segments.append(("Other", other_bytes / total_bytes * 100.0))
+
+    # Weekday rhythm (Mon..Sun) from 1-year contribution calendar
+    # GitHub weekday: 0=Sunday .. 6=Saturday -> map to 0=Monday .. 6=Sunday
+    weekday_totals = [0] * 7
+    for week in cal["weeks"]:
+        for day in week["contributionDays"]:
+            idx = (day["weekday"] - 1) % 7
+            weekday_totals[idx] += day["contributionCount"]
+    weekdays = list(zip(WEEKDAY_LABELS, weekday_totals))
+
+    # Rolling 9-month project dot matrix & 24h UTC+7 coding hours (excluding profile meta-repo & bots)
+    months_window = rolling_months(now_vn, count=9)
+    month_to_col = {ym: idx for idx, ym in enumerate(months_window)}
+    hours24 = [0] * 24
+    repo_rows = []
+
+    for r in repos:
+        if r["name"].lower() == USERNAME.lower():
+            continue
+        hist = ((r.get("defaultBranchRef") or {}).get("target") or {}).get("history") or {}
+        nodes = hist.get("nodes") or []
+        row = [0] * len(months_window)
+        for commit in nodes:
+            author_name = ((commit.get("author") or {}).get("name") or "").lower()
+            if "bot" in author_name:
+                continue
+            dt = datetime.fromisoformat(commit["committedDate"].replace("Z", "+00:00")).astimezone(TZ_VN)
+            hours24[dt.hour] += 1
+            col = month_to_col.get((dt.year, dt.month))
+            if col is not None:
+                row[col] += 1
+        if sum(row) > 0:
+            repo_rows.append((short_repo_label(r["name"]), row))
+
+    # Keep top 3 most recently pushed active repos
+    proj_matrix = repo_rows[:3]
+    if not proj_matrix:
+        proj_matrix = [(short_repo_label(r["name"]), [0] * len(months_window)) for r in repos[:3] if r["name"].lower() != USERNAME.lower()]
 
     return {
         "releases": releases,
@@ -71,7 +176,179 @@ def fetch_stats():
         "since_year": since_year,
         "years": years,
         "segments": segments,
+        "weekdays": weekdays,
+        "hours24": hours24,
+        "proj_months": [MONTH_INITIALS[m - 1] for _, m in months_window],
+        "proj_range": format_month_range(months_window),
+        "proj_matrix": proj_matrix,
     }
+
+
+def pal(dark=True):
+    return {
+        "ey": "#71717A",
+        "hi": "#FAFAFA" if dark else "#09090B",
+        "mid": "#A1A1AA" if dark else "#52525B",
+        "en": "#D4D4D8" if dark else "#3F3F46",
+        "vi": "#8B949E" if dark else "#71717A",
+        "dim": "#52525B" if dark else "#A1A1AA",
+        "dim2": "#3F3F46" if dark else "#D4D4D8",
+        "grid": "#FFFFFF" if dark else "#09090B",
+    }
+
+
+def render_hero_svg(stats, dark=True):
+    """H5 Viewfinder + Hairline Ghost '164' (Left) + 3x9 Project Activity Dot Matrix (Right)"""
+    c = pal(dark)
+    wm_op = "0.10" if dark else "0.12"
+
+    # Left: H5 Viewfinder + Ghost 164
+    left_svg = f"""  <!-- Left: H5 Viewfinder Identity + Hairline Ghost 164 -->
+  <text x="412" y="88" font-family="{MONO}" font-size="82" font-weight="700" letter-spacing="-3" fill="none" stroke="{c['grid']}" stroke-opacity="{wm_op}" stroke-width="0.85">164</text>
+  <text x="8" y="14" font-family="{MONO}" font-size="8.8" letter-spacing="0.16em" fill="{c['ey']}">NGUYENTUNG164 · VIETNAM · UTC+7 · SINCE {stats['since_year']}</text>
+  <g stroke="{c['hi']}" stroke-opacity="0.45" stroke-width="0.9" fill="none">
+    <path d="M 8 32 L 8 24 L 16 24"/>
+    <path d="M 122 24 L 130 24 L 130 32"/>
+    <path d="M 8 74 L 8 82 L 16 82"/>
+    <path d="M 122 82 L 130 82 L 130 74"/>
+  </g>
+  <text x="69" y="64" text-anchor="middle" font-family="{SANS}" font-size="38" font-weight="700" letter-spacing="-1.5" fill="{c['hi']}">Tùng</text>
+  <text x="148" y="47" font-family="{MONO}" font-size="10.2" font-weight="600" letter-spacing="0.12em" fill="{c['hi']}">WINDOWS DESKTOP &amp; DEV TOOLING</text>
+  <text x="148" y="66" font-family="{MONO}" font-size="9.5" fill="{c['ey']}">Rust (GPUI / Tauri) · TypeScript · Python</text>
+  <line x1="148" y1="75" x2="365" y2="75" stroke="{c['grid']}" stroke-opacity="0.12" stroke-width="0.75"/>
+  <text x="8" y="105" font-family="{SANS}" font-size="13.5" fill="{c['en']}">Building <tspan fill="{c['hi']}" font-weight="600">native Windows apps</tspan>, <tspan fill="{c['hi']}" font-weight="600">SVN/Git tools</tspan> &amp; <tspan fill="{c['hi']}" font-weight="600">AI localization</tspan>.</text>
+  <text x="8" y="125" font-family="{SANS}" font-size="11.5" fill="{c['vi']}">Phần mềm gọn nhẹ, tối ưu tốc độ cục bộ · Local-first speed &amp; clarity.</text>"""
+
+    # Right: Project x Month 3x9 Dot Matrix
+    proj_months = stats["proj_months"]
+    proj_matrix = stats["proj_matrix"]
+    x0, w = 626, 266
+    gx0, gx1 = x0 + 82, x0 + w - 6
+    dx = (gx1 - gx0) / max(1, len(proj_months) - 1)
+    gy0 = 48
+    dy = 27
+    row_count = max(1, len(proj_matrix))
+    max_v = max((v for _, row in proj_matrix for v in row), default=1) or 1
+
+    # Latest active column of top repo for live highlight halo
+    top_latest_col = -1
+    if proj_matrix:
+        for ci in range(len(proj_months) - 1, -1, -1):
+            if proj_matrix[0][1][ci] > 0:
+                top_latest_col = ci
+                break
+
+    parts = [
+        "  <!-- Right: Project x Month Dot Matrix -->",
+        f'  <text x="{x0}" y="16" font-family="{MONO}" font-size="9" letter-spacing="0.16em" fill="{c["ey"]}">PROJECT ACTIVITY</text>',
+        f'  <text x="{x0 + w}" y="16" text-anchor="end" font-family="{MONO}" font-size="9" fill="{c["hi"]}">{escape(stats["proj_range"])}</text>',
+    ]
+    for r_i, (name, _) in enumerate(proj_matrix):
+        y = gy0 + r_i * dy
+        parts.append(f'  <text x="{x0}" y="{y + 3}" font-family="{MONO}" font-size="8.2" fill="{c["hi"] if r_i == 0 else c["mid"]}">{escape(name)}</text>')
+        parts.append(f'  <line x1="{gx0 - 5}" y1="{y}" x2="{gx1 + 5}" y2="{y}" stroke="{c["grid"]}" stroke-opacity="0.06" stroke-width="0.6"/>')
+
+    last_row_y = gy0 + (row_count - 1) * dy
+    for c_i, mlbl in enumerate(proj_months):
+        x = gx0 + c_i * dx
+        parts.append(f'  <line x1="{x:.1f}" y1="{gy0 - 6}" x2="{x:.1f}" y2="{last_row_y + 6}" stroke="{c["grid"]}" stroke-opacity="0.06" stroke-width="0.6"/>')
+        parts.append(f'  <text x="{x:.1f}" y="{last_row_y + 22}" text-anchor="middle" font-family="{MONO}" font-size="7.8" fill="{c["hi"] if c_i == len(proj_months) - 1 else c["ey"]}">{mlbl}</text>')
+
+    for r_i, (_, row) in enumerate(proj_matrix):
+        y = gy0 + r_i * dy
+        for c_i, v in enumerate(row):
+            x = gx0 + c_i * dx
+            if v == 0:
+                parts.append(f'  <circle cx="{x:.1f}" cy="{y:.1f}" r="0.9" fill="{c["grid"]}" fill-opacity="0.18"/>')
+            else:
+                rad = 2.0 + math.sqrt(v / max_v) * 4.6
+                is_top_latest = (r_i == 0 and c_i == top_latest_col)
+                is_hi = (v >= max_v * 0.6 or is_top_latest)
+                op = "0.95" if is_hi else "0.52"
+                parts.append(f'  <circle cx="{x:.1f}" cy="{y:.1f}" r="{rad:.1f}" fill="{c["hi"]}" fill-opacity="{op}"/>')
+                if is_top_latest or v == max_v:
+                    parts.append(f'  <circle cx="{x:.1f}" cy="{y:.1f}" r="{rad + 2.4:.1f}" fill="none" stroke="{c["hi"]}" stroke-opacity="0.34" stroke-width="0.7"/>')
+
+    right_svg = "\n".join(parts)
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="900" height="140" viewBox="0 0 900 140" fill="none">
+{left_svg}
+{right_svg}
+</svg>
+"""
+
+
+def render_charts_svg(stats, dark=True):
+    """Bottom Row: L4 Weekday Lollipop (Left) + Coding Hours 24h UTC+7 (Right)"""
+    c = pal(dark)
+    weekdays = stats["weekdays"]
+    hours24 = stats["hours24"]
+
+    # Left: Weekday Rhythm Lollipop
+    x0, y_top, w, h = 28, 36, 534, 84
+    base_y = y_top + h
+    total_wd = sum(v for _, v in weekdays)
+    wk_sum = sum(v for _, v in weekdays[:5])
+    wk_pct = round(wk_sum / total_wd * 100) if total_wd else 0
+    we_pct = (100 - wk_pct) if total_wd else 0
+    max_v = max((v for _, v in weekdays), default=1) or 1
+    avg_v = total_wd / len(weekdays) if weekdays else 0.0
+    avg_y = base_y - (avg_v / max_v) * h
+    step = w / max(1, len(weekdays) - 1)
+
+    left_parts = [
+        "  <!-- Left: Weekday Rhythm Lollipop -->",
+        f'  <text x="8" y="14" font-family="{MONO}" font-size="9" letter-spacing="0.16em" fill="{c["ey"]}">WEEKDAY RHYTHM · NHỊP CODE TRONG TUẦN</text>',
+        f'  <text x="582" y="14" text-anchor="end" font-family="{MONO}" font-size="9" fill="{c["hi"]}">WEEKDAYS {wk_pct}% <tspan fill="{c["ey"]}">· WEEKEND {we_pct}%</tspan></text>',
+        f'  <line x1="8" y1="{base_y}" x2="582" y2="{base_y}" stroke="{c["grid"]}" stroke-opacity="0.16" stroke-width="0.75"/>',
+        f'  <line x1="8" y1="{avg_y:.1f}" x2="582" y2="{avg_y:.1f}" stroke="{c["mid"]}" stroke-opacity="0.32" stroke-width="0.7" stroke-dasharray="3 3"/>',
+        f'  <text x="295" y="{avg_y - 5:.1f}" text-anchor="middle" font-family="{MONO}" font-size="8" fill="{c["ey"]}">AVG {avg_v:.1f} / DAY</text>',
+    ]
+    for i, (day, v) in enumerate(weekdays):
+        x = x0 + i * step
+        y = base_y - (v / max_v) * h if v > 0 else base_y - 1.5
+        is_peak = (v == max_v and v > 0)
+        col = c["hi"] if is_peak else (c["mid"] if v >= avg_v * 0.8 else c["dim"])
+        left_parts.append(f'  <line x1="{x:.1f}" y1="{base_y}" x2="{x:.1f}" y2="{y:.1f}" stroke="{col}" stroke-width="{"1.45" if is_peak else "1.05"}"/>')
+        left_parts.append(f'  <circle cx="{x:.1f}" cy="{y:.1f}" r="{"2.8" if is_peak else "2.1"}" fill="{col}"/>')
+        left_parts.append(f'  <text x="{x:.1f}" y="{y - 7:.1f}" text-anchor="middle" font-family="{MONO}" font-size="8.5" fill="{c["hi"] if is_peak else c["ey"]}">{v}</text>')
+        left_parts.append(f'  <text x="{x:.1f}" y="{base_y + 14}" text-anchor="middle" font-family="{MONO}" font-size="8.5" fill="{c["hi"] if is_peak else c["ey"]}">{day.upper()}</text>')
+
+    # Right: Coding Hours 24h (UTC+7)
+    hx0, hy_top, hw, hh = 628, 34, 262, 86
+    hbase_y = hy_top + hh
+    hmax = max(hours24) if any(hours24) else 1
+    peak_hr = hours24.index(max(hours24)) if any(hours24) else 0
+    hstep = hw / (len(hours24) - 1)
+
+    right_parts = [
+        "  <!-- Right: Coding Hours 24h UTC+7 -->",
+        f'  <text x="626" y="14" font-family="{MONO}" font-size="9" letter-spacing="0.16em" fill="{c["ey"]}">CODING HOURS · UTC+7</text>',
+        f'  <text x="892" y="14" text-anchor="end" font-family="{MONO}" font-size="9" fill="{c["hi"]}">PEAK {peak_hr:02d}:00</text>',
+        f'  <line x1="{hx0}" y1="{hy_top + hh / 2:.1f}" x2="{hx0 + hw}" y2="{hy_top + hh / 2:.1f}" stroke="{c["grid"]}" stroke-opacity="0.06" stroke-width="0.6" stroke-dasharray="2 3"/>',
+        f'  <line x1="{hx0}" y1="{hbase_y}" x2="{hx0 + hw}" y2="{hbase_y}" stroke="{c["grid"]}" stroke-opacity="0.16" stroke-width="0.75"/>',
+    ]
+    for hr, v in enumerate(hours24):
+        x = hx0 + hr * hstep
+        y = hbase_y - (v / hmax) * hh if v > 0 else hbase_y - 1.5
+        is_peak = (hr == peak_hr and v > 0)
+        col = c["hi"] if is_peak else (c["mid"] if v >= hmax * 0.25 else (c["ey"] if v > 0 else c["dim2"]))
+        sw = "1.5" if is_peak else ("1.15" if v > 0 else "0.75")
+        right_parts.append(f'  <line x1="{x:.1f}" y1="{hbase_y}" x2="{x:.1f}" y2="{y:.1f}" stroke="{col}" stroke-width="{sw}" stroke-linecap="round"/>')
+        if is_peak:
+            right_parts.append(f'  <circle cx="{x:.1f}" cy="{y:.1f}" r="2.2" fill="{c["hi"]}"/>')
+            if hr >= 16:
+                right_parts.append(f'  <text x="{x - 6:.1f}" y="{y + 3:.1f}" text-anchor="end" font-family="{MONO}" font-size="8.2" fill="{c["hi"]}">{hr:02d}:00 · {v}</text>')
+            else:
+                right_parts.append(f'  <text x="{x + 6:.1f}" y="{y + 3:.1f}" font-family="{MONO}" font-size="8.2" fill="{c["hi"]}">{hr:02d}:00 · {v}</text>')
+    for hr in [0, 6, 12, 18, 23]:
+        x = hx0 + hr * hstep
+        right_parts.append(f'  <text x="{x:.1f}" y="{hbase_y + 14}" text-anchor="middle" font-family="{MONO}" font-size="8" fill="{c["ey"]}">{hr:02d}h</text>')
+
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="900" height="144" viewBox="0 0 900 144" fill="none">
+{chr(10).join(left_parts)}
+{chr(10).join(right_parts)}
+</svg>
+"""
 
 
 def render_metrics_svg(stats, dark=True):
@@ -110,7 +387,7 @@ def render_metrics_svg(stats, dark=True):
         b_dot = bloom_attr if i == 0 else ""
         legend.append(
             f'      <circle cx="{lx + 4}" cy="-4" r="3.2" fill="{col}"{b_dot}/>\n'
-            f'      <text x="{lx + 14}" y="0" class="lang">{name} <tspan class="pct">{pct:.1f}%</tspan></text>'
+            f'      <text x="{lx + 14}" y="0" class="lang">{escape(name)} <tspan class="pct">{pct:.1f}%</tspan></text>'
         )
         lx += max(108, len(name) * 8 + 72)
 
@@ -157,13 +434,13 @@ def render_metrics_svg(stats, dark=True):
   </defs>
 
   <style>
-    .eyebrow {{ font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 9.5px; font-weight: 600; letter-spacing: 0.16em; fill: {lbl_color}; }}
-    .num {{ font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; font-size: 36px; font-weight: 800; letter-spacing: -1.2px; fill: url(#kpi-{sfx}); }}
-    .lbl {{ font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 9.8px; font-weight: 600; letter-spacing: 0.12em; fill: {lbl_color}; }}
-    .sub {{ font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; font-size: 11px; fill: {sub_color}; }}
-    .lang {{ font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; font-size: 12px; font-weight: 600; fill: {lang_color}; }}
-    .pct {{ font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 11.2px; font-weight: 400; fill: {sub_color}; }}
-    .tick {{ font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 8.5px; fill: {tick_color}; }}
+    .eyebrow {{ font-family: {MONO}; font-size: 9.5px; font-weight: 600; letter-spacing: 0.16em; fill: {lbl_color}; }}
+    .num {{ font-family: {SANS}; font-size: 36px; font-weight: 800; letter-spacing: -1.2px; fill: url(#kpi-{sfx}); }}
+    .lbl {{ font-family: {MONO}; font-size: 9.8px; font-weight: 600; letter-spacing: 0.12em; fill: {lbl_color}; }}
+    .sub {{ font-family: {SANS}; font-size: 11px; fill: {sub_color}; }}
+    .lang {{ font-family: {SANS}; font-size: 12px; font-weight: 600; fill: {lang_color}; }}
+    .pct {{ font-family: {MONO}; font-size: 11.2px; font-weight: 400; fill: {sub_color}; }}
+    .tick {{ font-family: {MONO}; font-size: 8.5px; fill: {tick_color}; }}
 
     .sp-base {{ fill: none; stroke: {spark_base}; stroke-width: 1.45; stroke-linecap: round; stroke-linejoin: round; opacity: 0.55; }}
     .sp-pulse {{ fill: none; stroke: {spark_col}; stroke-width: 2.1; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 28 120; stroke-dashoffset: 28; opacity: 0; }}
@@ -284,6 +561,11 @@ def render_metrics_svg(stats, dark=True):
 def main():
     stats = fetch_stats()
     assets = Path(__file__).resolve().parent.parent / "assets"
+    assets.mkdir(parents=True, exist_ok=True)
+    (assets / "hero-dark.svg").write_text(render_hero_svg(stats, dark=True), encoding="utf-8")
+    (assets / "hero-light.svg").write_text(render_hero_svg(stats, dark=False), encoding="utf-8")
+    (assets / "charts-dark.svg").write_text(render_charts_svg(stats, dark=True), encoding="utf-8")
+    (assets / "charts-light.svg").write_text(render_charts_svg(stats, dark=False), encoding="utf-8")
     (assets / "metrics-dark.svg").write_text(render_metrics_svg(stats, dark=True), encoding="utf-8")
     (assets / "metrics-light.svg").write_text(render_metrics_svg(stats, dark=False), encoding="utf-8")
 
