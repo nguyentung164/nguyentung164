@@ -5,6 +5,17 @@
       <stop offset="78%" stop-color="#FFFFFF" stop-opacity="0.04"/>
       <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
     </linearGradient>
+    <linearGradient id="hb-d" x1="0" y1="0" x2="120" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#FFFFFF" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
+    <clipPath id="hc-d"><rect x="8" y="5" width="884" height="2"/></clipPath>
   </defs>
   <line x1="8" y1="6" x2="892" y2="6" stroke="url(#hd-d)" stroke-width="0.9"/>
+  <g clip-path="url(#hc-d)">
+    <rect x="-120" y="5.4" width="120" height="1.2" fill="url(#hb-d)">
+      <animate attributeName="x" values="-120;920;920" keyTimes="0;0.54;1" dur="7.6s" calcMode="spline" keySplines="0.42 0 0.22 1;0 0 1 1" repeatCount="indefinite"/>
+    </rect>
+  </g>
 </svg>

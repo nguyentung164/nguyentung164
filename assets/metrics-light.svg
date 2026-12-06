@@ -80,8 +80,8 @@
     </g>
 
     <g>
-      <text x="232" y="0" class="num">83</text>
-      <g transform="translate(288, -24)">
+      <text x="232" y="0" class="num">106</text>
+      <g transform="translate(312, -24)">
         <path class="area-b2" d="M 0 21 C 12 20, 20 8, 32 13 C 44 18, 50 5, 62 2 L 62 24 L 0 24 Z" fill="url(#area-l)"/>
         <use href="#sp-l2" class="sp-base"/>
         <use href="#sp-l2" class="sp-pulse sp-p2"/>
@@ -92,8 +92,8 @@
         <circle cx="62" cy="2" r="2.5" stroke="#18181B" stroke-width="1.1" class="tip-r2"/>
         <circle cx="62" cy="2" r="2.3" fill="#09090B"/>
       </g>
-      <text x="232" y="18" class="lbl">CONTRIBUTIONS · 1Y</text>
-      <text x="232" y="34" class="sub">Đóng góp trong năm qua</text>
+      <text x="232" y="18" class="lbl">PUBLIC COMMITS · 1Y</text>
+      <text x="232" y="34" class="sub">Commit công khai trong năm</text>
     </g>
 
     <g>
