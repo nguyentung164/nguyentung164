@@ -213,11 +213,11 @@ def render_hero_svg(stats, dark=True):
     <path d="M 122 82 L 130 82 L 130 74"/>
   </g>
   <text x="69" y="64" text-anchor="middle" font-family="{SANS}" font-size="38" font-weight="700" letter-spacing="-1.5" fill="{c['hi']}">Tùng</text>
-  <text x="148" y="47" font-family="{MONO}" font-size="10.2" font-weight="600" letter-spacing="0.12em" fill="{c['hi']}">WINDOWS DESKTOP &amp; DEV TOOLING</text>
+  <text x="148" y="47" font-family="{MONO}" font-size="10.2" font-weight="600" letter-spacing="0.12em" fill="{c['hi']}">NATIVE DESKTOP &amp; DEV TOOLING</text>
   <text x="148" y="66" font-family="{MONO}" font-size="9.5" fill="{c['ey']}">Rust (GPUI / Tauri) · TypeScript · Python</text>
   <line x1="148" y1="75" x2="365" y2="75" stroke="{c['grid']}" stroke-opacity="0.12" stroke-width="0.75"/>
-  <text x="8" y="105" font-family="{SANS}" font-size="13.5" fill="{c['en']}">Building <tspan fill="{c['hi']}" font-weight="600">native Windows apps</tspan>, <tspan fill="{c['hi']}" font-weight="600">SVN/Git tools</tspan> &amp; <tspan fill="{c['hi']}" font-weight="600">AI localization</tspan>.</text>
-  <text x="8" y="125" font-family="{SANS}" font-size="11.5" fill="{c['vi']}">Phần mềm gọn nhẹ, tối ưu tốc độ cục bộ · Local-first speed &amp; clarity.</text>"""
+  <text x="8" y="105" font-family="{SANS}" font-size="13.2" fill="{c['en']}">Building <tspan fill="{c['hi']}" font-weight="600">native desktop apps</tspan> (Win · macOS · Linux), <tspan fill="{c['hi']}" font-weight="600">SVN/Git tools</tspan> &amp; <tspan fill="{c['hi']}" font-weight="600">AI localization</tspan>.</text>
+  <text x="8" y="125" font-family="{SANS}" font-size="11.5" fill="{c['vi']}">Phần mềm đa nền tảng gọn nhẹ (Windows · macOS · Linux), tối ưu tốc độ cục bộ.</text>"""
 
     # Right: Project x Month 3x9 Dot Matrix
     proj_months = stats["proj_months"]
