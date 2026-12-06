@@ -80,7 +80,7 @@
     </g>
 
     <g>
-      <text x="232" y="0" class="num">82</text>
+      <text x="232" y="0" class="num">83</text>
       <g transform="translate(288, -24)">
         <path class="area-b2" d="M 0 21 C 12 20, 20 8, 32 13 C 44 18, 50 5, 62 2 L 62 24 L 0 24 Z" fill="url(#area-l)"/>
         <use href="#sp-l2" class="sp-base"/>
@@ -133,9 +133,9 @@
 
   <g transform="translate(8, 116)">
     <g clip-path="url(#bar-clip-l)">
-      <rect x="0" y="0" width="626" height="6" fill="#09090B"/>
-      <rect x="629" y="0" width="192" height="6" fill="#52525B"/>
-      <rect x="824" y="0" width="32" height="6" fill="#A1A1AA"/>
+      <rect x="0" y="0" width="625" height="6" fill="#09090B"/>
+      <rect x="628" y="0" width="192" height="6" fill="#52525B"/>
+      <rect x="823" y="0" width="33" height="6" fill="#A1A1AA"/>
       <rect x="859" y="0" width="25" height="6" fill="#D4D4D8"/>
       <rect x="-210" y="0" width="210" height="6" fill="url(#bar-sheen-l)">
         <animate attributeName="x" values="-210;960;960" keyTimes="0;0.55;1" dur="4.6s" calcMode="spline" keySplines="0.42 0 0.22 1; 0 0 1 1" repeatCount="indefinite"/>
@@ -147,7 +147,7 @@
       <circle cx="156" cy="-4" r="3.2" fill="#52525B"/>
       <text x="166" y="0" class="lang">Rust <tspan class="pct">22.0%</tspan></text>
       <circle cx="264" cy="-4" r="3.2" fill="#A1A1AA"/>
-      <text x="274" y="0" class="lang">Python <tspan class="pct">3.7%</tspan></text>
+      <text x="274" y="0" class="lang">Python <tspan class="pct">3.8%</tspan></text>
       <circle cx="384" cy="-4" r="3.2" fill="#D4D4D8"/>
       <text x="394" y="0" class="lang">Other <tspan class="pct">2.8%</tspan></text>
       <circle cx="730" cy="-3" r="2.4" fill="#09090B" class="live-pulse"/>
