@@ -55,9 +55,9 @@
 <br />
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/nguyentung164/nguyentung164/output/snake-dark.svg" />
-  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/nguyentung164/nguyentung164/output/snake-light.svg" />
-  <img alt="GitHub Contribution Snake" src="https://raw.githubusercontent.com/nguyentung164/nguyentung164/output/snake-dark.svg" width="100%" />
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/nguyentung164/nguyentung164/refs/heads/output/snake-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/nguyentung164/nguyentung164/refs/heads/output/snake-light.svg" />
+  <img alt="GitHub Contribution Snake" src="https://raw.githubusercontent.com/nguyentung164/nguyentung164/refs/heads/output/snake-dark.svg" width="100%" />
 </picture>
 
 <br />
