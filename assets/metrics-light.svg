@@ -1,0 +1,157 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="164" viewBox="0 0 900 164" fill="none">
+  <defs>
+    <linearGradient id="kpi-l" x1="0" y1="0" x2="0" y2="38" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#09090B"/>
+      <stop offset="100%" stop-color="#52525B"/>
+    </linearGradient>
+    <linearGradient id="area-l" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#09090B" stop-opacity="0.12"/>
+      <stop offset="100%" stop-color="#09090B" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="bar-sheen-l" x1="0" y1="0" x2="210" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0"/>
+      <stop offset="44%" stop-color="#FFFFFF" stop-opacity="0.24"/>
+      <stop offset="50%" stop-color="#FFFFFF" stop-opacity="0.78"/>
+      <stop offset="56%" stop-color="#FFFFFF" stop-opacity="0.24"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
+    <clipPath id="bar-clip-l"><rect x="0" y="0" width="884" height="6" rx="3"/></clipPath>
+
+    <path id="sp-l1" pathLength="100" d="M 0 22 C 14 22, 18 12, 30 14 C 42 16, 48 4, 62 3"/>
+    <path id="sp-l2" pathLength="100" d="M 0 21 C 12 20, 20 8, 32 13 C 44 18, 50 5, 62 2"/>
+    <path id="sp-l3" pathLength="100" d="M 0 18 C 16 17, 26 15, 38 10 C 48 6, 54 4, 62 3"/>
+    <path id="sp-l4" pathLength="100" d="M 0 20 L 18 12 L 36 15 L 62 2"/>
+  </defs>
+
+  <style>
+    .eyebrow { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 9.5px; font-weight: 600; letter-spacing: 0.16em; fill: #71717A; }
+    .num { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; font-size: 36px; font-weight: 800; letter-spacing: -1.2px; fill: url(#kpi-l); }
+    .lbl { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 9.8px; font-weight: 600; letter-spacing: 0.12em; fill: #71717A; }
+    .sub { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; font-size: 11px; fill: #71717A; }
+    .lang { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; font-size: 12px; font-weight: 600; fill: #09090B; }
+    .pct { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 11.2px; font-weight: 400; fill: #71717A; }
+    .tick { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 8.5px; fill: #A1A1AA; }
+
+    .sp-base { fill: none; stroke: #D4D4D8; stroke-width: 1.45; stroke-linecap: round; stroke-linejoin: round; opacity: 0.55; }
+    .sp-pulse { fill: none; stroke: #18181B; stroke-width: 2.1; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 28 120; stroke-dashoffset: 28; opacity: 0; }
+    .sp-p1 { animation: spWave 4.8s cubic-bezier(0.45, 0, 0.25, 1) 0.0s infinite; }
+    .sp-p2 { animation: spWave 4.8s cubic-bezier(0.45, 0, 0.25, 1) -1.2s infinite; }
+    .sp-p3 { animation: spWave 4.8s cubic-bezier(0.45, 0, 0.25, 1) -2.4s infinite; }
+    .sp-p4 { animation: spWave 4.8s cubic-bezier(0.45, 0, 0.25, 1) -3.6s infinite; }
+
+    .area-b1 { animation: areaPulse 4.8s ease-in-out 0.0s infinite; }
+    .area-b2 { animation: areaPulse 4.8s ease-in-out -1.2s infinite; }
+    .area-b3 { animation: areaPulse 4.8s ease-in-out -2.4s infinite; }
+    .area-b4 { animation: areaPulse 4.8s ease-in-out -3.6s infinite; }
+
+    .tip-r1 { transform-origin: 62px 3px; animation: tipPing 4.8s cubic-bezier(0.16, 1, 0.3, 1) 0.0s infinite; }
+    .tip-r2 { transform-origin: 62px 2px; animation: tipPing 4.8s cubic-bezier(0.16, 1, 0.3, 1) -1.2s infinite; }
+    .tip-r3 { transform-origin: 62px 3px; animation: tipPing 4.8s cubic-bezier(0.16, 1, 0.3, 1) -2.4s infinite; }
+    .tip-r4 { transform-origin: 62px 2px; animation: tipPing 4.8s cubic-bezier(0.16, 1, 0.3, 1) -3.6s infinite; }
+
+    .bar-glow { animation: glowBreathe 4.6s ease-in-out infinite; }
+    .live-pulse { transform-origin: 730px -3px; animation: liveDot 2.4s ease-in-out infinite; }
+
+    @keyframes spWave { 0% { stroke-dashoffset: 28; opacity: 0; } 6% { opacity: 1; } 42% { stroke-dashoffset: -102; opacity: 1; } 48%,100% { stroke-dashoffset: -120; opacity: 0; } }
+    @keyframes areaPulse { 0%,100% { opacity: 0.72; } 42% { opacity: 1; } }
+    @keyframes tipPing { 0%,38% { transform: scale(1); opacity: 0; } 43% { transform: scale(1.1); opacity: 0.85; } 72%,100% { transform: scale(3.4); opacity: 0; } }
+    @keyframes glowBreathe { 0%,100% { opacity: 0.24; } 50% { opacity: 0.44; } }
+    @keyframes liveDot { 0%,100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.32; transform: scale(0.85); } }
+  </style>
+
+  <text x="8" y="14" class="eyebrow">LIVE TELEMETRY · SỐ LIỆU TỰ CẬP NHẬT</text>
+
+  <g transform="translate(8, 55)">
+    <g>
+      <text x="0" y="0" class="num">15</text>
+      <g transform="translate(56, -24)">
+        <path class="area-b1" d="M 0 22 C 14 22, 18 12, 30 14 C 42 16, 48 4, 62 3 L 62 24 L 0 24 Z" fill="url(#area-l)"/>
+        <use href="#sp-l1" class="sp-base"/>
+        <use href="#sp-l1" class="sp-pulse sp-p1"/>
+        <circle r="2.5" fill="#09090B" opacity="0">
+          <animateMotion dur="4.8s" keyPoints="0;1;1" keyTimes="0;0.42;1" calcMode="spline" keySplines="0.45 0 0.25 1; 0 0 1 1" repeatCount="indefinite"><mpath href="#sp-l1"/></animateMotion>
+          <animate attributeName="opacity" values="0;1;1;0;0" keyTimes="0;0.05;0.40;0.46;1" dur="4.8s" repeatCount="indefinite"/>
+        </circle>
+        <circle cx="62" cy="3" r="2.5" stroke="#18181B" stroke-width="1.1" class="tip-r1"/>
+        <circle cx="62" cy="3" r="2.3" fill="#09090B"/>
+      </g>
+      <text x="0" y="18" class="lbl">SHIPPED RELEASES</text>
+      <text x="0" y="34" class="sub">Bản phát hành công khai</text>
+    </g>
+
+    <g>
+      <text x="232" y="0" class="num">82</text>
+      <g transform="translate(288, -24)">
+        <path class="area-b2" d="M 0 21 C 12 20, 20 8, 32 13 C 44 18, 50 5, 62 2 L 62 24 L 0 24 Z" fill="url(#area-l)"/>
+        <use href="#sp-l2" class="sp-base"/>
+        <use href="#sp-l2" class="sp-pulse sp-p2"/>
+        <circle r="2.5" fill="#09090B" opacity="0">
+          <animateMotion dur="4.8s" begin="-1.2s" keyPoints="0;1;1" keyTimes="0;0.42;1" calcMode="spline" keySplines="0.45 0 0.25 1; 0 0 1 1" repeatCount="indefinite"><mpath href="#sp-l2"/></animateMotion>
+          <animate attributeName="opacity" values="0;1;1;0;0" keyTimes="0;0.05;0.40;0.46;1" dur="4.8s" begin="-1.2s" repeatCount="indefinite"/>
+        </circle>
+        <circle cx="62" cy="2" r="2.5" stroke="#18181B" stroke-width="1.1" class="tip-r2"/>
+        <circle cx="62" cy="2" r="2.3" fill="#09090B"/>
+      </g>
+      <text x="232" y="18" class="lbl">CONTRIBUTIONS · 1Y</text>
+      <text x="232" y="34" class="sub">Đóng góp trong năm qua</text>
+    </g>
+
+    <g>
+      <text x="468" y="0" class="num">2017</text>
+      <g transform="translate(562, -24)">
+        <path class="area-b3" d="M 0 18 C 16 17, 26 15, 38 10 C 48 6, 54 4, 62 3 L 62 24 L 0 24 Z" fill="url(#area-l)"/>
+        <use href="#sp-l3" class="sp-base"/>
+        <use href="#sp-l3" class="sp-pulse sp-p3"/>
+        <circle r="2.5" fill="#09090B" opacity="0">
+          <animateMotion dur="4.8s" begin="-2.4s" keyPoints="0;1;1" keyTimes="0;0.42;1" calcMode="spline" keySplines="0.45 0 0.25 1; 0 0 1 1" repeatCount="indefinite"><mpath href="#sp-l3"/></animateMotion>
+          <animate attributeName="opacity" values="0;1;1;0;0" keyTimes="0;0.05;0.40;0.46;1" dur="4.8s" begin="-2.4s" repeatCount="indefinite"/>
+        </circle>
+        <circle cx="62" cy="3" r="2.5" stroke="#18181B" stroke-width="1.1" class="tip-r3"/>
+        <circle cx="62" cy="3" r="2.3" fill="#09090B"/>
+      </g>
+      <text x="468" y="18" class="lbl">ON GITHUB SINCE</text>
+      <text x="468" y="34" class="sub">9+ năm hoạt động</text>
+    </g>
+
+    <g>
+      <text x="698" y="0" class="num">3</text>
+      <g transform="translate(734, -24)">
+        <path class="area-b4" d="M 0 20 L 18 12 L 36 15 L 62 2 L 62 24 L 0 24 Z" fill="url(#area-l)"/>
+        <use href="#sp-l4" class="sp-base"/>
+        <use href="#sp-l4" class="sp-pulse sp-p4"/>
+        <circle r="2.5" fill="#09090B" opacity="0">
+          <animateMotion dur="4.8s" begin="-3.6s" keyPoints="0;1;1" keyTimes="0;0.42;1" calcMode="spline" keySplines="0.45 0 0.25 1; 0 0 1 1" repeatCount="indefinite"><mpath href="#sp-l4"/></animateMotion>
+          <animate attributeName="opacity" values="0;1;1;0;0" keyTimes="0;0.05;0.40;0.46;1" dur="4.8s" begin="-3.6s" repeatCount="indefinite"/>
+        </circle>
+        <circle cx="62" cy="2" r="2.5" stroke="#18181B" stroke-width="1.1" class="tip-r4"/>
+        <circle cx="62" cy="2" r="2.3" fill="#09090B"/>
+      </g>
+      <text x="698" y="18" class="lbl">DESKTOP ENGINES</text>
+      <text x="698" y="34" class="sub">GPUI · Tauri · Electron</text>
+    </g>
+  </g>
+
+  <g transform="translate(8, 116)">
+    <g clip-path="url(#bar-clip-l)">
+      <rect x="0" y="0" width="626" height="6" fill="#09090B"/>
+      <rect x="629" y="0" width="192" height="6" fill="#52525B"/>
+      <rect x="824" y="0" width="32" height="6" fill="#A1A1AA"/>
+      <rect x="859" y="0" width="25" height="6" fill="#D4D4D8"/>
+      <rect x="-210" y="0" width="210" height="6" fill="url(#bar-sheen-l)">
+        <animate attributeName="x" values="-210;960;960" keyTimes="0;0.55;1" dur="4.6s" calcMode="spline" keySplines="0.42 0 0.22 1; 0 0 1 1" repeatCount="indefinite"/>
+      </rect>
+    </g>
+    <g transform="translate(0, 28)">
+      <circle cx="4" cy="-4" r="3.2" fill="#09090B"/>
+      <text x="14" y="0" class="lang">TypeScript <tspan class="pct">71.5%</tspan></text>
+      <circle cx="156" cy="-4" r="3.2" fill="#52525B"/>
+      <text x="166" y="0" class="lang">Rust <tspan class="pct">22.0%</tspan></text>
+      <circle cx="264" cy="-4" r="3.2" fill="#A1A1AA"/>
+      <text x="274" y="0" class="lang">Python <tspan class="pct">3.7%</tspan></text>
+      <circle cx="384" cy="-4" r="3.2" fill="#D4D4D8"/>
+      <text x="394" y="0" class="lang">Other <tspan class="pct">2.8%</tspan></text>
+      <circle cx="730" cy="-3" r="2.4" fill="#09090B" class="live-pulse"/>
+      <text x="884" y="0" text-anchor="end" class="tick">AUTO-SYNCED DAILY · GRAPHQL</text>
+    </g>
+  </g>
+</svg>

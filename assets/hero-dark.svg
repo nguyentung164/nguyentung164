@@ -1,0 +1,335 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="256" viewBox="0 0 900 256" fill="none">
+  <defs>
+    <!-- Pure Monochrome Optical Bloom Filters -->
+    <filter id="bloom-soft" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="3.4" result="b"/>
+      <feMerge>
+        <feMergeNode in="b"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <filter id="bloom-strong" x="-70%" y="-70%" width="240%" height="240%">
+      <feGaussianBlur stdDeviation="6.2" result="b1"/>
+      <feGaussianBlur stdDeviation="1.8" result="b2"/>
+      <feMerge>
+        <feMergeNode in="b1"/>
+        <feMergeNode in="b2"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <filter id="text-glow" x="-20%" y="-40%" width="140%" height="180%">
+      <feGaussianBlur stdDeviation="8" result="tg"/>
+      <feColorMatrix in="tg" type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 0.22 0" result="colored"/>
+      <feMerge>
+        <feMergeNode in="colored"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+
+    <!-- Volumetric Moonlight / Silver Aurora Fields (seamlessly fading to transparent) -->
+    <radialGradient id="aurora-hi" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.16"/>
+      <stop offset="48%" stop-color="#A1A1AA" stop-opacity="0.06"/>
+      <stop offset="100%" stop-color="#0D1117" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="aurora-mid" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#E4E4E7" stop-opacity="0.12"/>
+      <stop offset="55%" stop-color="#71717A" stop-opacity="0.035"/>
+      <stop offset="100%" stop-color="#0D1117" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="aurora-low" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#D4D4D8" stop-opacity="0.12"/>
+      <stop offset="100%" stop-color="#0D1117" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="core-caustic" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.34"/>
+      <stop offset="60%" stop-color="#A1A1AA" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#0D1117" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Dynamic Obsidian & Brushed-Platinum Isometric Crystal Gradients -->
+    <linearGradient id="prism-top" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="55%" stop-color="#E4E4E7"/>
+      <stop offset="100%" stop-color="#A1A1AA"/>
+      <animate attributeName="x1" values="0%;40%;0%" dur="6s" calcMode="spline" keySplines="0.45 0 0.55 1; 0.45 0 0.55 1" repeatCount="indefinite"/>
+    </linearGradient>
+    <linearGradient id="prism-left" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#71717A"/>
+      <stop offset="55%" stop-color="#3F3F46"/>
+      <stop offset="100%" stop-color="#18181B"/>
+      <animate attributeName="y1" values="0%;35%;0%" dur="6s" calcMode="spline" keySplines="0.45 0 0.55 1; 0.45 0 0.55 1" repeatCount="indefinite"/>
+    </linearGradient>
+    <linearGradient id="prism-right" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#A1A1AA"/>
+      <stop offset="55%" stop-color="#52525B"/>
+      <stop offset="100%" stop-color="#09090B"/>
+      <animate attributeName="x2" values="100%;65%;100%" dur="6s" calcMode="spline" keySplines="0.45 0 0.55 1; 0.45 0 0.55 1" repeatCount="indefinite"/>
+    </linearGradient>
+
+    <!-- Liquid-Mercury Specular Wordmark -->
+    <linearGradient id="name-prism" x1="-140%" y1="0%" x2="-40%" y2="0%">
+      <stop offset="0%" stop-color="#D4D4D8"/>
+      <stop offset="32%" stop-color="#F4F4F5"/>
+      <stop offset="50%" stop-color="#FFFFFF"/>
+      <stop offset="68%" stop-color="#D4D4D8"/>
+      <stop offset="100%" stop-color="#71717A"/>
+      <animate attributeName="x1" values="-140%;140%;140%" keyTimes="0;0.58;1" dur="6.4s" calcMode="spline" keySplines="0.45 0 0.25 1; 0 0 1 1" repeatCount="indefinite"/>
+      <animate attributeName="x2" values="-40%;240%;240%" keyTimes="0;0.58;1" dur="6.4s" calcMode="spline" keySplines="0.45 0 0.25 1; 0 0 1 1" repeatCount="indefinite"/>
+    </linearGradient>
+
+    <linearGradient id="rule-laser" x1="0" y1="0" x2="148" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="52%" stop-color="#A1A1AA"/>
+      <stop offset="100%" stop-color="#52525B" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="rule-pulse" x1="0" y1="0" x2="54" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#FFFFFF" stop-opacity="1"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
+    <clipPath id="rule-clip"><rect x="0" y="99" width="148" height="2.2" rx="1.1"/></clipPath>
+    <clipPath id="role-slot"><rect x="12" y="-16" width="460" height="24"/></clipPath>
+
+    <!-- Monochrome Orbital Ribbon Gradients -->
+    <linearGradient id="orb-g1" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FAFAFA" stop-opacity="0.78"/>
+      <stop offset="50%" stop-color="#71717A" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#FAFAFA" stop-opacity="0.78"/>
+    </linearGradient>
+    <linearGradient id="orb-g2" x1="100%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#D4D4D8" stop-opacity="0.80"/>
+      <stop offset="50%" stop-color="#52525B" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#D4D4D8" stop-opacity="0.80"/>
+    </linearGradient>
+    <linearGradient id="orb-g3" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#A1A1AA" stop-opacity="0.72"/>
+      <stop offset="50%" stop-color="#3F3F46" stop-opacity="0.12"/>
+      <stop offset="100%" stop-color="#A1A1AA" stop-opacity="0.72"/>
+    </linearGradient>
+
+    <!-- Depth-Split Elliptical Arcs (Back half occluded behind Prism, Front half in front) -->
+    <path id="orb1-back"  d="M 104,0 A 104,34 0 1,0 -104,0"/>
+    <path id="orb1-front" d="M -104,0 A 104,34 0 1,0 104,0"/>
+    <path id="orb2-back"  d="M 94,0 A 94,31 0 1,0 -94,0"/>
+    <path id="orb2-front" d="M -94,0 A 94,31 0 1,0 94,0"/>
+    <path id="orb3-back"  d="M 82,0 A 82,27 0 1,0 -82,0"/>
+    <path id="orb3-front" d="M -82,0 A 82,27 0 1,0 82,0"/>
+
+    <path id="m-orb1" d="M -104,0 A 104,34 0 1,0 104,0 A 104,34 0 1,0 -104,0"/>
+    <path id="m-orb2" d="M -94,0 A 94,31 0 1,0 94,0 A 94,31 0 1,0 -94,0"/>
+    <path id="m-orb3" d="M -82,0 A 82,27 0 1,0 82,0 A 82,27 0 1,0 -82,0"/>
+  </defs>
+
+  <style>
+    .eyebrow { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 10.5px; font-weight: 600; letter-spacing: 0.18em; fill: #A1A1AA; }
+    .name { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; font-size: 60px; font-weight: 800; letter-spacing: -2px; fill: url(#name-prism); }
+    .handle { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 15px; font-weight: 500; fill: #71717A; }
+    .en { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; font-size: 15.5px; font-weight: 500; fill: #F4F4F5; }
+    .vi { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; font-size: 13.5px; font-weight: 400; fill: #A1A1AA; }
+    .sat { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 9px; font-weight: 700; letter-spacing: 0.16em; }
+
+    .drift-1 { transform-origin: 736px 128px; animation: auroraA 14s cubic-bezier(0.45, 0, 0.55, 1) infinite; }
+    .drift-2 { transform-origin: 165px 120px; animation: auroraB 16s cubic-bezier(0.45, 0, 0.55, 1) infinite; }
+    .drift-3 { transform-origin: 680px 148px; animation: auroraC 18s cubic-bezier(0.45, 0, 0.55, 1) infinite; }
+
+    .spin-cw  { transform-origin: 0px 0px; animation: spinCW 42s linear infinite; }
+    .spin-ccw { transform-origin: 0px 0px; animation: spinCCW 26s linear infinite; }
+    .gyro-breathe { transform-origin: 0px 0px; animation: gyroTilt 10s cubic-bezier(0.45, 0, 0.55, 1) infinite; }
+
+    .levitate { transform-origin: 0px 0px; animation: lev 5.2s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite; }
+    .caustic-pulse { transform-origin: 0px 36px; animation: caustic 5.2s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite; }
+    .core-spark { transform-origin: 0px 0px; animation: coreSpark 2.8s cubic-bezier(0.4, 0, 0.2, 1) infinite; }
+
+    .ping-1 { transform-origin: 5px 9px; animation: ping 2.8s cubic-bezier(0, 0, 0.2, 1) infinite; }
+    .ping-2 { transform-origin: 5px 9px; animation: ping 2.8s cubic-bezier(0, 0, 0.2, 1) 1.4s infinite; }
+
+    .star-1 { animation: starFloat 5.4s cubic-bezier(0.45, 0, 0.55, 1) infinite; }
+    .star-2 { animation: starFloat 6.6s cubic-bezier(0.45, 0, 0.55, 1) -2.1s infinite; }
+    .star-3 { animation: starFloat 5.8s cubic-bezier(0.45, 0, 0.55, 1) -3.7s infinite; }
+
+    .sat-a { animation: satBob 4.8s ease-in-out infinite; }
+    .sat-b { animation: satBob 5.4s ease-in-out -1.5s infinite; }
+    .sat-c { animation: satBob 5.0s ease-in-out -3.0s infinite; }
+    .sat-d { animation: satBob 5.6s ease-in-out -0.8s infinite; }
+
+    .chevron { animation: chevNudge 3.4s cubic-bezier(0.22, 1, 0.36, 1) infinite; }
+    .role { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 12px; font-weight: 600; fill: #E4E4E7; opacity: 0; }
+    .role-1 { opacity: 1; animation: slot1 10.2s cubic-bezier(0.22, 1, 0.36, 1) infinite; }
+    .role-2 { animation: slotRest 10.2s cubic-bezier(0.22, 1, 0.36, 1) 3.4s infinite; }
+    .role-3 { animation: slotRest 10.2s cubic-bezier(0.22, 1, 0.36, 1) 6.8s infinite; }
+    .ind-1 { animation: indActive 10.2s ease-in-out infinite; }
+    .ind-2 { animation: indActive 10.2s ease-in-out 3.4s infinite; }
+    .ind-3 { animation: indActive 10.2s ease-in-out 6.8s infinite; }
+
+    @keyframes auroraA { 0%,100% { transform: translate(0,0) scale(1); } 33% { transform: translate(-18px, 10px) scale(1.06); } 66% { transform: translate(12px, -8px) scale(0.96); } }
+    @keyframes auroraB { 0%,100% { transform: translate(0,0) scale(1); } 40% { transform: translate(20px, -10px) scale(1.07); } 75% { transform: translate(-10px, 8px) scale(0.95); } }
+    @keyframes auroraC { 0%,100% { transform: translate(0,0) scale(1); opacity: 0.9; } 50% { transform: translate(-14px, -12px) scale(1.1); opacity: 0.6; } }
+    @keyframes spinCW  { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+    @keyframes spinCCW { from { transform: rotate(360deg); } to { transform: rotate(0deg); } }
+    @keyframes gyroTilt { 0%,100% { transform: rotate(0deg) scale(1); } 50% { transform: rotate(2.8deg) scale(1.018); } }
+    @keyframes lev { 0%,100% { transform: translateY(2px) scale(1); } 50% { transform: translateY(-7px) scale(1.03); } }
+    @keyframes caustic { 0%,100% { transform: scale(1.08, 1.05); opacity: 0.72; } 50% { transform: scale(0.76, 0.78); opacity: 0.30; } }
+    @keyframes coreSpark { 0%,100% { transform: scale(0.9); opacity: 0.7; } 50% { transform: scale(1.35); opacity: 1; } }
+    @keyframes ping { 0% { transform: scale(1); opacity: 0.8; } 80%,100% { transform: scale(3.5); opacity: 0; } }
+    @keyframes starFloat { 0%,100% { opacity: 0.20; transform: translateY(2px); } 50% { opacity: 0.90; transform: translateY(-4px); } }
+    @keyframes satBob { 0%,100% { transform: translateY(0px); opacity: 0.72; } 50% { transform: translateY(-3px); opacity: 1; } }
+    @keyframes chevNudge { 0%,8% { transform: translateX(0px); } 14% { transform: translateX(3.5px); } 26%,100% { transform: translateX(0px); } }
+    @keyframes slot1 { 0%,27% { opacity: 1; transform: translateY(0); } 33%,93% { opacity: 0; transform: translateY(-14px); } 94% { opacity: 0; transform: translateY(14px); } 100% { opacity: 1; transform: translateY(0); } }
+    @keyframes slotRest { 0%,1% { opacity: 0; transform: translateY(14px); } 8%,27% { opacity: 1; transform: translateY(0); } 33%,100% { opacity: 0; transform: translateY(-14px); } }
+    @keyframes indActive { 0%,29% { opacity: 1; transform: scaleX(1.6); } 34%,96% { opacity: 0.25; transform: scaleX(1); } 100% { opacity: 1; transform: scaleX(1.6); } }
+  </style>
+
+  <!-- Volumetric Multi-Layer Moonlight Aurora -->
+  <ellipse class="drift-1" cx="736" cy="128" rx="164" ry="106" fill="url(#aurora-hi)"/>
+  <ellipse class="drift-2" cx="165" cy="120" rx="156" ry="94" fill="url(#aurora-mid)"/>
+  <ellipse class="drift-3" cx="680" cy="148" rx="116" ry="76" fill="url(#aurora-low)"/>
+
+  <!-- Ambient Floating Monochrome Starfield Dust -->
+  <circle class="star-1" cx="540" cy="36" r="1.4" fill="#FAFAFA"/>
+  <circle class="star-2" cx="604" cy="214" r="1.2" fill="#D4D4D8"/>
+  <circle class="star-3" cx="872" cy="48" r="1.5" fill="#A1A1AA"/>
+  <circle class="star-1" cx="868" cy="208" r="1.2" fill="#FAFAFA"/>
+  <circle class="star-2" cx="498" cy="186" r="1.1" fill="#E4E4E7"/>
+  <circle class="star-3" cx="628" cy="52" r="1.3" fill="#D4D4D8"/>
+
+  <!-- Precision 3D Monochrome Astrolabe + Obsidian & Platinum Prism (Right) -->
+  <g transform="translate(742, 128)">
+    <g class="spin-cw">
+      <circle cx="0" cy="0" r="103" stroke="#FFFFFF" stroke-opacity="0.16" stroke-width="1" stroke-dasharray="1.5 11.95"/>
+      <circle cx="0" cy="0" r="97" stroke="#FFFFFF" stroke-opacity="0.06" stroke-width="0.8"/>
+    </g>
+
+    <g class="spin-ccw" filter="url(#bloom-soft)">
+      <circle cx="0" cy="0" r="83" stroke="#FAFAFA" stroke-opacity="0.40" stroke-width="1.35" stroke-dasharray="40 90 22 90" stroke-linecap="round"/>
+      <circle cx="0" cy="0" r="75" stroke="#A1A1AA" stroke-opacity="0.32" stroke-width="1" stroke-dasharray="22 108 14 108" stroke-linecap="round"/>
+    </g>
+
+    <g class="gyro-breathe">
+      <!-- BACK HALVES of Elliptical Orbits -->
+      <g transform="rotate(-24)"><use href="#orb1-back" stroke="url(#orb-g1)" stroke-width="1.15" opacity="0.36"/></g>
+      <g transform="rotate(30)"><use href="#orb2-back" stroke="url(#orb-g2)" stroke-width="1.15" opacity="0.38"/></g>
+      <g transform="rotate(84)"><use href="#orb3-back" stroke="url(#orb-g3)" stroke-width="1.0" opacity="0.34"/></g>
+
+      <!-- Inverse Caustic Light Pool -->
+      <ellipse cx="0" cy="36" rx="26" ry="8" fill="url(#core-caustic)" class="caustic-pulse"/>
+
+      <!-- Levitating Faceted Obsidian & Platinum Crystal Core -->
+      <g class="levitate" filter="url(#bloom-soft)">
+        <polygon points="0,-24 21,-12 0,0 -21,-12" fill="url(#prism-top)" opacity="0.96"/>
+        <polygon points="-21,-12 0,0 0,24 -21,12" fill="url(#prism-left)" opacity="0.92"/>
+        <polygon points="21,-12 0,0 0,24 21,12" fill="url(#prism-right)" opacity="0.90"/>
+        <polyline points="0,-24 21,-12 21,12 0,24 -21,12 -21,-12 0,-24" stroke="#FFFFFF" stroke-opacity="0.65" stroke-width="0.95" fill="none"/>
+        <line x1="0" y1="0" x2="0" y2="24" stroke="#FFFFFF" stroke-opacity="0.45" stroke-width="0.8"/>
+        <line x1="-21" y1="-12" x2="0" y2="0" stroke="#FFFFFF" stroke-opacity="0.58" stroke-width="0.8"/>
+        <line x1="21" y1="-12" x2="0" y2="0" stroke="#FFFFFF" stroke-opacity="0.58" stroke-width="0.8"/>
+        <circle cx="0" cy="0" r="2.2" fill="#FFFFFF" class="core-spark"/>
+      </g>
+
+      <!-- FRONT HALVES + 3D Depth-Modulated Silver-White Comets -->
+      <g transform="rotate(-24)">
+        <use href="#orb1-front" stroke="url(#orb-g1)" stroke-width="1.4" opacity="0.85"/>
+        <g filter="url(#bloom-strong)">
+          <circle r="4.1" fill="#FFFFFF">
+            <animateMotion dur="5.6s" repeatCount="indefinite"><mpath href="#m-orb1"/></animateMotion>
+            <animate attributeName="r" values="3.5;4.8;3.5;2.4;3.5" dur="5.6s" repeatCount="indefinite"/>
+            <animate attributeName="opacity" values="0.85;1;0.85;0.40;0.85" dur="5.6s" repeatCount="indefinite"/>
+          </circle>
+          <circle r="3.2" fill="#E4E4E7">
+            <animateMotion dur="5.6s" begin="-0.10s" repeatCount="indefinite"><mpath href="#m-orb1"/></animateMotion>
+            <animate attributeName="opacity" values="0.70;0.88;0.70;0.30;0.70" dur="5.6s" begin="-0.10s" repeatCount="indefinite"/>
+          </circle>
+          <circle r="2.2" fill="#A1A1AA">
+            <animateMotion dur="5.6s" begin="-0.22s" repeatCount="indefinite"><mpath href="#m-orb1"/></animateMotion>
+            <animate attributeName="opacity" values="0.42;0.58;0.42;0.18;0.42" dur="5.6s" begin="-0.22s" repeatCount="indefinite"/>
+          </circle>
+          <circle r="1.4" fill="#71717A">
+            <animateMotion dur="5.6s" begin="-0.36s" repeatCount="indefinite"><mpath href="#m-orb1"/></animateMotion>
+            <animate attributeName="opacity" values="0.22;0.34;0.22;0.10;0.22" dur="5.6s" begin="-0.36s" repeatCount="indefinite"/>
+          </circle>
+        </g>
+      </g>
+
+      <g transform="rotate(30)">
+        <use href="#orb2-front" stroke="url(#orb-g2)" stroke-width="1.4" opacity="0.86"/>
+        <g filter="url(#bloom-strong)">
+          <circle r="3.9" fill="#FAFAFA">
+            <animateMotion dur="6.8s" begin="-1.8s" repeatCount="indefinite"><mpath href="#m-orb2"/></animateMotion>
+            <animate attributeName="r" values="3.4;4.6;3.4;2.3;3.4" dur="6.8s" begin="-1.8s" repeatCount="indefinite"/>
+            <animate attributeName="opacity" values="0.85;1;0.85;0.40;0.85" dur="6.8s" begin="-1.8s" repeatCount="indefinite"/>
+          </circle>
+          <circle r="3.0" fill="#D4D4D8">
+            <animateMotion dur="6.8s" begin="-1.92s" repeatCount="indefinite"><mpath href="#m-orb2"/></animateMotion>
+            <animate attributeName="opacity" values="0.70;0.88;0.70;0.30;0.70" dur="6.8s" begin="-1.92s" repeatCount="indefinite"/>
+          </circle>
+          <circle r="2.0" fill="#A1A1AA">
+            <animateMotion dur="6.8s" begin="-2.06s" repeatCount="indefinite"><mpath href="#m-orb2"/></animateMotion>
+            <animate attributeName="opacity" values="0.42;0.56;0.42;0.18;0.42" dur="6.8s" begin="-2.06s" repeatCount="indefinite"/>
+          </circle>
+        </g>
+      </g>
+
+      <g transform="rotate(84)">
+        <use href="#orb3-front" stroke="url(#orb-g3)" stroke-width="1.2" opacity="0.80"/>
+        <g filter="url(#bloom-strong)">
+          <circle r="3.5" fill="#F4F4F5">
+            <animateMotion dur="8.0s" begin="-3.4s" repeatCount="indefinite"><mpath href="#m-orb3"/></animateMotion>
+            <animate attributeName="r" values="3.0;4.1;3.0;2.1;3.0" dur="8.0s" begin="-3.4s" repeatCount="indefinite"/>
+            <animate attributeName="opacity" values="0.82;1;0.82;0.38;0.82" dur="8.0s" begin="-3.4s" repeatCount="indefinite"/>
+          </circle>
+          <circle r="2.6" fill="#A1A1AA">
+            <animateMotion dur="8.0s" begin="-3.54s" repeatCount="indefinite"><mpath href="#m-orb3"/></animateMotion>
+            <animate attributeName="opacity" values="0.65;0.82;0.65;0.28;0.65" dur="8.0s" begin="-3.54s" repeatCount="indefinite"/>
+          </circle>
+          <circle r="1.7" fill="#71717A">
+            <animateMotion dur="8.0s" begin="-3.70s" repeatCount="indefinite"><mpath href="#m-orb3"/></animateMotion>
+            <animate attributeName="opacity" values="0.38;0.52;0.38;0.16;0.38" dur="8.0s" begin="-3.70s" repeatCount="indefinite"/>
+          </circle>
+        </g>
+      </g>
+    </g>
+
+    <!-- Monochrome Precision Coordinate Tags -->
+    <text x="-126" y="-68" class="sat sat-a" fill="#E4E4E7">RUST</text>
+    <text x="88" y="-66" class="sat sat-b" fill="#FAFAFA">GPUI</text>
+    <text x="92" y="76" class="sat sat-c" fill="#D4D4D8">AI</text>
+    <text x="-132" y="74" class="sat sat-d" fill="#A1A1AA">TAURI</text>
+  </g>
+
+  <!-- Left Editorial Identity -->
+  <g transform="translate(8, 28)">
+    <circle cx="5" cy="9" r="3.2" fill="#FAFAFA" class="ping-1"/>
+    <circle cx="5" cy="9" r="3.2" fill="#FAFAFA" class="ping-2"/>
+    <circle cx="5" cy="9" r="3.2" fill="#FAFAFA" filter="url(#bloom-soft)"/>
+    <text x="19" y="13" class="eyebrow">DESKTOP APPS · GAME TOOLING · VIETNAM</text>
+
+    <text x="0" y="82" class="name" filter="url(#text-glow)">Tùng</text>
+    <text x="158" y="79" class="handle">/ @nguyentung164</text>
+
+    <rect x="0" y="99" width="148" height="2.2" rx="1.1" fill="url(#rule-laser)" filter="url(#bloom-soft)"/>
+    <g clip-path="url(#rule-clip)">
+      <rect x="-54" y="99" width="54" height="2.2" fill="url(#rule-pulse)">
+        <animate attributeName="x" values="-54;164;164" keyTimes="0;0.55;1" dur="4.2s" calcMode="spline" keySplines="0.42 0 0.2 1; 0 0 1 1" repeatCount="indefinite"/>
+      </rect>
+    </g>
+
+    <text x="0" y="134" class="en">Crafting fast Windows desktop apps &amp; AI game localization tools.</text>
+    <text x="0" y="158" class="vi">Phát triển ứng dụng desktop Windows, công cụ dev &amp; Việt hóa game bằng AI.</text>
+
+    <g transform="translate(0, 194)">
+      <g class="chevron">
+        <text x="0" y="0" class="handle" style="font-size:12px; fill:#FAFAFA;" filter="url(#bloom-soft)">▸</text>
+      </g>
+      <g clip-path="url(#role-slot)">
+        <text x="16" y="0" class="role role-1">Building native Windows tools with Rust &amp; GPUI</text>
+        <text x="16" y="0" class="role role-2">Engineering modern SVN &amp; Git desktop workflows</text>
+        <text x="16" y="0" class="role role-3">Automating Vietnamese game localization with Gemini AI</text>
+      </g>
+      <g transform="translate(16, 13)">
+        <rect x="0" y="0" width="10" height="2" rx="1" fill="#FAFAFA" class="ind-1" style="transform-origin: 0px 1px;"/>
+        <rect x="20" y="0" width="10" height="2" rx="1" fill="#FAFAFA" class="ind-2" style="transform-origin: 20px 1px;"/>
+        <rect x="40" y="0" width="10" height="2" rx="1" fill="#FAFAFA" class="ind-3" style="transform-origin: 40px 1px;"/>
+      </g>
+    </g>
+  </g>
+</svg>
