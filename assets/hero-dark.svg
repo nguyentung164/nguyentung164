@@ -59,11 +59,11 @@
   <!-- Right: Project x Month Dot Matrix -->
   <text x="626" y="16" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="9" letter-spacing="0.16em" fill="#71717A">PROJECT ACTIVITY</text>
   <text x="892" y="16" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="9" fill="#FAFAFA">APR–DEC 2026</text>
-  <text x="626" y="51" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="8.2" fill="#FAFAFA">gamevault</text>
+  <text x="626" y="51" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="8.2" fill="#FAFAFA">prism-review</text>
   <line x1="703" y1="48" x2="891" y2="48" stroke="#FFFFFF" stroke-opacity="0.06" stroke-width="0.6"/>
-  <text x="626" y="78" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="8.2" fill="#A1A1AA">honey-badger</text>
+  <text x="626" y="78" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="8.2" fill="#A1A1AA">fm27-studio</text>
   <line x1="703" y1="75" x2="891" y2="75" stroke="#FFFFFF" stroke-opacity="0.06" stroke-width="0.6"/>
-  <text x="626" y="105" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="8.2" fill="#A1A1AA">localization</text>
+  <text x="626" y="105" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="8.2" fill="#A1A1AA">nguyentung16…</text>
   <line x1="703" y1="102" x2="891" y2="102" stroke="#FFFFFF" stroke-opacity="0.06" stroke-width="0.6"/>
   <line x1="708.0" y1="42" x2="708.0" y2="108" stroke="#FFFFFF" stroke-opacity="0.06" stroke-width="0.6"/>
   <text x="708.0" y="124" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="7.8" fill="#71717A">A</text>
@@ -91,27 +91,26 @@
   <circle cx="797.0" cy="48.0" r="0.9" fill="#FFFFFF" fill-opacity="0.18"/>
   <circle cx="819.2" cy="48.0" r="0.9" fill="#FFFFFF" fill-opacity="0.18"/>
   <circle cx="841.5" cy="48.0" r="0.9" fill="#FFFFFF" fill-opacity="0.18"/>
-  <circle cx="863.8" cy="48.0" r="3.5" fill="#FAFAFA" fill-opacity="0.52"/>
-  <circle cx="886.0" cy="48.0" r="3.7" fill="#FAFAFA" fill-opacity="0.95"/>
-  <circle cx="886.0" cy="48.0" r="6.1" fill="none" stroke="#FAFAFA" stroke-opacity="0.34" stroke-width="0.7"/>
-  <circle cx="886.0" cy="48.0" r="3.7" fill="none" stroke="#FAFAFA" stroke-opacity="0.55" stroke-width="0.75"><animate attributeName="r" values="3.7;10.7;10.7" keyTimes="0;0.68;1" dur="3.8s" calcMode="spline" keySplines="0.16 1 0.3 1;0 0 1 1" repeatCount="indefinite"/><animate attributeName="stroke-opacity" values="0.58;0;0" keyTimes="0;0.68;1" dur="3.8s" repeatCount="indefinite"/></circle>
-  <circle cx="708.0" cy="75.0" r="4.6" fill="#FAFAFA" fill-opacity="0.52"/>
-  <circle cx="730.2" cy="75.0" r="6.3" fill="#FAFAFA" fill-opacity="0.95"/>
-  <circle cx="752.5" cy="75.0" r="5.6" fill="#FAFAFA" fill-opacity="0.95"/>
-  <circle cx="774.8" cy="75.0" r="5.3" fill="#FAFAFA" fill-opacity="0.52"/>
-  <circle cx="797.0" cy="75.0" r="3.9" fill="#FAFAFA" fill-opacity="0.52"/>
+  <circle cx="863.8" cy="48.0" r="0.9" fill="#FFFFFF" fill-opacity="0.18"/>
+  <circle cx="886.0" cy="48.0" r="6.6" fill="#FAFAFA" fill-opacity="0.95"/>
+  <circle cx="886.0" cy="48.0" r="9.0" fill="none" stroke="#FAFAFA" stroke-opacity="0.34" stroke-width="0.7"/>
+  <circle cx="886.0" cy="48.0" r="6.6" fill="none" stroke="#FAFAFA" stroke-opacity="0.55" stroke-width="0.75"><animate attributeName="r" values="6.6;13.6;13.6" keyTimes="0;0.68;1" dur="3.8s" calcMode="spline" keySplines="0.16 1 0.3 1;0 0 1 1" repeatCount="indefinite"/><animate attributeName="stroke-opacity" values="0.58;0;0" keyTimes="0;0.68;1" dur="3.8s" repeatCount="indefinite"/></circle>
+  <circle cx="708.0" cy="75.0" r="0.9" fill="#FFFFFF" fill-opacity="0.18"/>
+  <circle cx="730.2" cy="75.0" r="0.9" fill="#FFFFFF" fill-opacity="0.18"/>
+  <circle cx="752.5" cy="75.0" r="0.9" fill="#FFFFFF" fill-opacity="0.18"/>
+  <circle cx="774.8" cy="75.0" r="0.9" fill="#FFFFFF" fill-opacity="0.18"/>
+  <circle cx="797.0" cy="75.0" r="0.9" fill="#FFFFFF" fill-opacity="0.18"/>
   <circle cx="819.2" cy="75.0" r="0.9" fill="#FFFFFF" fill-opacity="0.18"/>
-  <circle cx="841.5" cy="75.0" r="3.2" fill="#FAFAFA" fill-opacity="0.52"/>
+  <circle cx="841.5" cy="75.0" r="0.9" fill="#FFFFFF" fill-opacity="0.18"/>
   <circle cx="863.8" cy="75.0" r="0.9" fill="#FFFFFF" fill-opacity="0.18"/>
-  <circle cx="886.0" cy="75.0" r="0.9" fill="#FFFFFF" fill-opacity="0.18"/>
+  <circle cx="886.0" cy="75.0" r="6.3" fill="#FAFAFA" fill-opacity="0.95"/>
   <circle cx="708.0" cy="102.0" r="0.9" fill="#FFFFFF" fill-opacity="0.18"/>
   <circle cx="730.2" cy="102.0" r="0.9" fill="#FFFFFF" fill-opacity="0.18"/>
   <circle cx="752.5" cy="102.0" r="0.9" fill="#FFFFFF" fill-opacity="0.18"/>
   <circle cx="774.8" cy="102.0" r="0.9" fill="#FFFFFF" fill-opacity="0.18"/>
-  <circle cx="797.0" cy="102.0" r="6.6" fill="#FAFAFA" fill-opacity="0.95"/>
-  <circle cx="797.0" cy="102.0" r="9.0" fill="none" stroke="#FAFAFA" stroke-opacity="0.32" stroke-width="0.7"><animate attributeName="stroke-opacity" values="0.18;0.48;0.18" dur="4.6s" calcMode="spline" keySplines="0.45 0 0.55 1;0.45 0 0.55 1" repeatCount="indefinite"/></circle>
+  <circle cx="797.0" cy="102.0" r="0.9" fill="#FFFFFF" fill-opacity="0.18"/>
   <circle cx="819.2" cy="102.0" r="0.9" fill="#FFFFFF" fill-opacity="0.18"/>
   <circle cx="841.5" cy="102.0" r="0.9" fill="#FFFFFF" fill-opacity="0.18"/>
   <circle cx="863.8" cy="102.0" r="0.9" fill="#FFFFFF" fill-opacity="0.18"/>
-  <circle cx="886.0" cy="102.0" r="0.9" fill="#FFFFFF" fill-opacity="0.18"/>
+  <circle cx="886.0" cy="102.0" r="3.7" fill="#FAFAFA" fill-opacity="0.52"/>
 </svg>
