@@ -61,9 +61,9 @@
   <text x="892" y="16" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="9" fill="#09090B">APR–DEC 2026</text>
   <text x="626" y="51" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="8.2" fill="#09090B">prism-review</text>
   <line x1="703" y1="48" x2="891" y2="48" stroke="#09090B" stroke-opacity="0.06" stroke-width="0.6"/>
-  <text x="626" y="78" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="8.2" fill="#52525B">gamevault</text>
+  <text x="626" y="78" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="8.2" fill="#52525B">fm27-studio</text>
   <line x1="703" y1="75" x2="891" y2="75" stroke="#09090B" stroke-opacity="0.06" stroke-width="0.6"/>
-  <text x="626" y="105" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="8.2" fill="#52525B">fm27-studio</text>
+  <text x="626" y="105" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="8.2" fill="#52525B">loc-studio</text>
   <line x1="703" y1="102" x2="891" y2="102" stroke="#09090B" stroke-opacity="0.06" stroke-width="0.6"/>
   <line x1="708.0" y1="42" x2="708.0" y2="108" stroke="#09090B" stroke-opacity="0.06" stroke-width="0.6"/>
   <text x="708.0" y="124" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="7.8" fill="#71717A">A</text>
@@ -92,9 +92,9 @@
   <circle cx="819.2" cy="48.0" r="0.9" fill="#09090B" fill-opacity="0.18"/>
   <circle cx="841.5" cy="48.0" r="0.9" fill="#09090B" fill-opacity="0.18"/>
   <circle cx="863.8" cy="48.0" r="0.9" fill="#09090B" fill-opacity="0.18"/>
-  <circle cx="886.0" cy="48.0" r="6.6" fill="#09090B" fill-opacity="0.95"/>
-  <circle cx="886.0" cy="48.0" r="9.0" fill="none" stroke="#09090B" stroke-opacity="0.34" stroke-width="0.7"/>
-  <circle cx="886.0" cy="48.0" r="6.6" fill="none" stroke="#09090B" stroke-opacity="0.55" stroke-width="0.75"><animate attributeName="r" values="6.6;13.6;13.6" keyTimes="0;0.68;1" dur="3.8s" calcMode="spline" keySplines="0.16 1 0.3 1;0 0 1 1" repeatCount="indefinite"/><animate attributeName="stroke-opacity" values="0.58;0;0" keyTimes="0;0.68;1" dur="3.8s" repeatCount="indefinite"/></circle>
+  <circle cx="886.0" cy="48.0" r="6.2" fill="#09090B" fill-opacity="0.95"/>
+  <circle cx="886.0" cy="48.0" r="8.6" fill="none" stroke="#09090B" stroke-opacity="0.34" stroke-width="0.7"/>
+  <circle cx="886.0" cy="48.0" r="6.2" fill="none" stroke="#09090B" stroke-opacity="0.55" stroke-width="0.75"><animate attributeName="r" values="6.2;13.2;13.2" keyTimes="0;0.68;1" dur="3.8s" calcMode="spline" keySplines="0.16 1 0.3 1;0 0 1 1" repeatCount="indefinite"/><animate attributeName="stroke-opacity" values="0.58;0;0" keyTimes="0;0.68;1" dur="3.8s" repeatCount="indefinite"/></circle>
   <circle cx="708.0" cy="75.0" r="0.9" fill="#09090B" fill-opacity="0.18"/>
   <circle cx="730.2" cy="75.0" r="0.9" fill="#09090B" fill-opacity="0.18"/>
   <circle cx="752.5" cy="75.0" r="0.9" fill="#09090B" fill-opacity="0.18"/>
@@ -102,15 +102,16 @@
   <circle cx="797.0" cy="75.0" r="0.9" fill="#09090B" fill-opacity="0.18"/>
   <circle cx="819.2" cy="75.0" r="0.9" fill="#09090B" fill-opacity="0.18"/>
   <circle cx="841.5" cy="75.0" r="0.9" fill="#09090B" fill-opacity="0.18"/>
-  <circle cx="863.8" cy="75.0" r="3.0" fill="#09090B" fill-opacity="0.52"/>
-  <circle cx="886.0" cy="75.0" r="3.3" fill="#09090B" fill-opacity="0.52"/>
+  <circle cx="863.8" cy="75.0" r="0.9" fill="#09090B" fill-opacity="0.18"/>
+  <circle cx="886.0" cy="75.0" r="6.6" fill="#09090B" fill-opacity="0.95"/>
+  <circle cx="886.0" cy="75.0" r="9.0" fill="none" stroke="#09090B" stroke-opacity="0.32" stroke-width="0.7"><animate attributeName="stroke-opacity" values="0.18;0.48;0.18" dur="4.6s" calcMode="spline" keySplines="0.45 0 0.55 1;0.45 0 0.55 1" repeatCount="indefinite"/></circle>
   <circle cx="708.0" cy="102.0" r="0.9" fill="#09090B" fill-opacity="0.18"/>
   <circle cx="730.2" cy="102.0" r="0.9" fill="#09090B" fill-opacity="0.18"/>
   <circle cx="752.5" cy="102.0" r="0.9" fill="#09090B" fill-opacity="0.18"/>
   <circle cx="774.8" cy="102.0" r="0.9" fill="#09090B" fill-opacity="0.18"/>
-  <circle cx="797.0" cy="102.0" r="0.9" fill="#09090B" fill-opacity="0.18"/>
+  <circle cx="797.0" cy="102.0" r="4.6" fill="#09090B" fill-opacity="0.52"/>
   <circle cx="819.2" cy="102.0" r="0.9" fill="#09090B" fill-opacity="0.18"/>
   <circle cx="841.5" cy="102.0" r="0.9" fill="#09090B" fill-opacity="0.18"/>
   <circle cx="863.8" cy="102.0" r="0.9" fill="#09090B" fill-opacity="0.18"/>
-  <circle cx="886.0" cy="102.0" r="6.4" fill="#09090B" fill-opacity="0.95"/>
+  <circle cx="886.0" cy="102.0" r="2.5" fill="#09090B" fill-opacity="0.52"/>
 </svg>
