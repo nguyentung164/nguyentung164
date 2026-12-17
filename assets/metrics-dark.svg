@@ -70,7 +70,7 @@
 
   <g transform="translate(8, 55)">
     <g>
-      <text x="0" y="0" class="num">26</text>
+      <text x="0" y="0" class="num">32</text>
       <g transform="translate(56, -24)">
         <path class="area-b1" d="M 0 22 C 14 22, 18 12, 30 14 C 42 16, 48 4, 62 3 L 62 24 L 0 24 Z" fill="url(#area-d)"/>
         <use href="#sp-d1" class="sp-base"/>
@@ -87,7 +87,7 @@
     </g>
 
     <g>
-      <text x="232" y="0" class="num">305</text>
+      <text x="232" y="0" class="num">314</text>
       <g transform="translate(312, -24)">
         <path class="area-b2" d="M 0 21 C 12 20, 20 8, 32 13 C 44 18, 50 5, 62 2 L 62 24 L 0 24 Z" fill="url(#area-d)"/>
         <use href="#sp-d2" class="sp-base"/>
@@ -140,13 +140,13 @@
 
   <g transform="translate(8, 116)">
     <g filter="url(#bar-blur)" class="bar-glow">
-      <rect x="0" y="1" width="661" height="5" fill="#FAFAFA"/>
-      <rect x="664" y="1" width="106" height="5" fill="#A1A1AA"/>
+      <rect x="0" y="1" width="650" height="5" fill="#FAFAFA"/>
+      <rect x="653" y="1" width="96" height="5" fill="#A1A1AA"/>
     </g>
     <g clip-path="url(#bar-clip-d)">
-      <rect x="0" y="0" width="661" height="6" fill="#FAFAFA"/>
-      <rect x="664" y="0" width="106" height="6" fill="#A1A1AA"/>
-      <rect x="773" y="0" width="74" height="6" fill="#63636B"/>
+      <rect x="0" y="0" width="650" height="6" fill="#FAFAFA"/>
+      <rect x="653" y="0" width="96" height="6" fill="#A1A1AA"/>
+      <rect x="752" y="0" width="95" height="6" fill="#63636B"/>
       <rect x="850" y="0" width="34" height="6" fill="#3F3F46"/>
       <rect x="-210" y="0" width="210" height="6" fill="url(#bar-sheen-d)">
         <animate attributeName="x" values="-210;960;960" keyTimes="0;0.55;1" dur="4.6s" calcMode="spline" keySplines="0.42 0 0.22 1; 0 0 1 1" repeatCount="indefinite"/>
@@ -154,13 +154,13 @@
     </g>
     <g transform="translate(0, 28)">
       <circle cx="4" cy="-4" r="3.2" fill="#FAFAFA" filter="url(#m-bloom)"/>
-      <text x="14" y="0" class="lang">TypeScript <tspan class="pct">75.6%</tspan></text>
+      <text x="14" y="0" class="lang">TypeScript <tspan class="pct">74.3%</tspan></text>
       <circle cx="156" cy="-4" r="3.2" fill="#A1A1AA"/>
-      <text x="166" y="0" class="lang">Rust <tspan class="pct">12.1%</tspan></text>
+      <text x="166" y="0" class="lang">Rust <tspan class="pct">11.0%</tspan></text>
       <circle cx="264" cy="-4" r="3.2" fill="#63636B"/>
-      <text x="274" y="0" class="lang">C# <tspan class="pct">8.5%</tspan></text>
+      <text x="274" y="0" class="lang">C# <tspan class="pct">10.8%</tspan></text>
       <circle cx="372" cy="-4" r="3.2" fill="#3F3F46"/>
-      <text x="382" y="0" class="lang">Other <tspan class="pct">3.9%</tspan></text>
+      <text x="382" y="0" class="lang">Other <tspan class="pct">3.8%</tspan></text>
       <circle cx="730" cy="-3" r="2.4" fill="#FAFAFA" class="live-pulse" filter="url(#m-bloom)"/>
       <text x="884" y="0" text-anchor="end" class="tick">AUTO-SYNCED DAILY · GRAPHQL</text>
     </g>
