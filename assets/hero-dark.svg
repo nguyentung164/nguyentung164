@@ -92,9 +92,9 @@
   <circle cx="819.2" cy="48.0" r="0.9" fill="#FFFFFF" fill-opacity="0.18"/>
   <circle cx="841.5" cy="48.0" r="0.9" fill="#FFFFFF" fill-opacity="0.18"/>
   <circle cx="863.8" cy="48.0" r="2.9" fill="#FAFAFA" fill-opacity="0.52"/>
-  <circle cx="886.0" cy="48.0" r="2.7" fill="#FAFAFA" fill-opacity="0.95"/>
-  <circle cx="886.0" cy="48.0" r="5.1" fill="none" stroke="#FAFAFA" stroke-opacity="0.34" stroke-width="0.7"/>
-  <circle cx="886.0" cy="48.0" r="2.7" fill="none" stroke="#FAFAFA" stroke-opacity="0.55" stroke-width="0.75"><animate attributeName="r" values="2.7;9.7;9.7" keyTimes="0;0.68;1" dur="3.8s" calcMode="spline" keySplines="0.16 1 0.3 1;0 0 1 1" repeatCount="indefinite"/><animate attributeName="stroke-opacity" values="0.58;0;0" keyTimes="0;0.68;1" dur="3.8s" repeatCount="indefinite"/></circle>
+  <circle cx="886.0" cy="48.0" r="3.0" fill="#FAFAFA" fill-opacity="0.95"/>
+  <circle cx="886.0" cy="48.0" r="5.4" fill="none" stroke="#FAFAFA" stroke-opacity="0.34" stroke-width="0.7"/>
+  <circle cx="886.0" cy="48.0" r="3.0" fill="none" stroke="#FAFAFA" stroke-opacity="0.55" stroke-width="0.75"><animate attributeName="r" values="3.0;10.0;10.0" keyTimes="0;0.68;1" dur="3.8s" calcMode="spline" keySplines="0.16 1 0.3 1;0 0 1 1" repeatCount="indefinite"/><animate attributeName="stroke-opacity" values="0.58;0;0" keyTimes="0;0.68;1" dur="3.8s" repeatCount="indefinite"/></circle>
   <circle cx="708.0" cy="75.0" r="0.9" fill="#FFFFFF" fill-opacity="0.18"/>
   <circle cx="730.2" cy="75.0" r="0.9" fill="#FFFFFF" fill-opacity="0.18"/>
   <circle cx="752.5" cy="75.0" r="0.9" fill="#FFFFFF" fill-opacity="0.18"/>

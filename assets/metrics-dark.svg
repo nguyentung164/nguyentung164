@@ -70,7 +70,7 @@
 
   <g transform="translate(8, 55)">
     <g>
-      <text x="0" y="0" class="num">40</text>
+      <text x="0" y="0" class="num">42</text>
       <g transform="translate(56, -24)">
         <path class="area-b1" d="M 0 22 C 14 22, 18 12, 30 14 C 42 16, 48 4, 62 3 L 62 24 L 0 24 Z" fill="url(#area-d)"/>
         <use href="#sp-d1" class="sp-base"/>
@@ -87,7 +87,7 @@
     </g>
 
     <g>
-      <text x="232" y="0" class="num">330</text>
+      <text x="232" y="0" class="num">333</text>
       <g transform="translate(312, -24)">
         <path class="area-b2" d="M 0 21 C 12 20, 20 8, 32 13 C 44 18, 50 5, 62 2 L 62 24 L 0 24 Z" fill="url(#area-d)"/>
         <use href="#sp-d2" class="sp-base"/>
@@ -140,12 +140,12 @@
 
   <g transform="translate(8, 116)">
     <g filter="url(#bar-blur)" class="bar-glow">
-      <rect x="0" y="1" width="637" height="5" fill="#FAFAFA"/>
-      <rect x="640" y="1" width="105" height="5" fill="#A1A1AA"/>
+      <rect x="0" y="1" width="636" height="5" fill="#FAFAFA"/>
+      <rect x="639" y="1" width="106" height="5" fill="#A1A1AA"/>
     </g>
     <g clip-path="url(#bar-clip-d)">
-      <rect x="0" y="0" width="637" height="6" fill="#FAFAFA"/>
-      <rect x="640" y="0" width="105" height="6" fill="#A1A1AA"/>
+      <rect x="0" y="0" width="636" height="6" fill="#FAFAFA"/>
+      <rect x="639" y="0" width="106" height="6" fill="#A1A1AA"/>
       <rect x="748" y="0" width="97" height="6" fill="#63636B"/>
       <rect x="848" y="0" width="36" height="6" fill="#3F3F46"/>
       <rect x="-210" y="0" width="210" height="6" fill="url(#bar-sheen-d)">
@@ -154,9 +154,9 @@
     </g>
     <g transform="translate(0, 28)">
       <circle cx="4" cy="-4" r="3.2" fill="#FAFAFA" filter="url(#m-bloom)"/>
-      <text x="14" y="0" class="lang">TypeScript <tspan class="pct">72.8%</tspan></text>
+      <text x="14" y="0" class="lang">TypeScript <tspan class="pct">72.6%</tspan></text>
       <circle cx="156" cy="-4" r="3.2" fill="#A1A1AA"/>
-      <text x="166" y="0" class="lang">Rust <tspan class="pct">12.0%</tspan></text>
+      <text x="166" y="0" class="lang">Rust <tspan class="pct">12.1%</tspan></text>
       <circle cx="264" cy="-4" r="3.2" fill="#63636B"/>
       <text x="274" y="0" class="lang">C# <tspan class="pct">11.1%</tspan></text>
       <circle cx="372" cy="-4" r="3.2" fill="#3F3F46"/>
